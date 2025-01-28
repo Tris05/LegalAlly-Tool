@@ -1,0 +1,72 @@
+:root {
+    --dark-bg: #121212;
+    --dark-surface: #1E1E1E;
+    --primary-color: #6A5ACD;
+    --secondary-color: #4A90E2;
+    --text-primary: #E0E0E0;
+    --text-secondary: #B0B0B0;
+  }
+  
+  .risk-assessment {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: var(--dark-bg);
+    color: var(--text-primary);
+    padding: 20px;
+  }
+  
+  .risk-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  
+  .risk-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+  
+  .risk-form input,
+  .risk-form select {
+    background-color: var(--dark-surface);
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+  }
+  
+  .risk-recommendation {
+    background-color: var(--dark-surface);
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 20px;
+  }
+  
+  .recommendation-summary {
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+  }
+  
+  .asset-allocation {
+    background-color: var(--dark-surface);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  
+  .asset-allocation .allocation-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  }
+  
+  .asset-allocation .allocation-item:last-child {
+    border-bottom: none;
+  }
+  
+  @media (max-width: 768px) {
+    .risk-grid {
+      grid-template-columns: 1fr;
+    }
+  }

@@ -1,0 +1,48 @@
+.investment-analyzer {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.investment-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.investment-form form {
+  display: flex;
+  flex-direction: column;
+}
+
+.investment-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.investment-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid var(--text-secondary);
+}
+
+.investment-analysis {
+  margin-top: 20px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--text-secondary);
+}
+
+.summary-item:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 768px) {
+  .investment-grid {
+    grid-template-columns: 1fr;
+  }
+}

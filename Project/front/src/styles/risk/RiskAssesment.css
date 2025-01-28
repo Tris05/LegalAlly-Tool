@@ -1,0 +1,37 @@
+.risk-assessment {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.risk-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.risk-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.risk-recommendation .recommendation-summary {
+  margin-bottom: 20px;
+}
+
+.asset-allocation .allocation-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--text-secondary);
+}
+
+.asset-allocation .allocation-item:last-child {
+  border-bottom: none;
+}
+
+@media (max-width: 768px) {
+  .risk-grid {
+    grid-template-columns: 1fr;
+  }
+}
