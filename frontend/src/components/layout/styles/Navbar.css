@@ -1,0 +1,18 @@
+.navbar {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.8);
+    transition: all 0.3s ease;
+  }
+  
+  .nav-icon {
+    transition: all 0.3s ease;
+  }
+  
+  .nav-icon:hover {
+    transform: scale(1.1);
+    color: #3b82f6;
+  }
+  
+  .notification-badge {
+    animation: pulse 2s infinite;
+  }
