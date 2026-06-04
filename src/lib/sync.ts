@@ -67,10 +67,10 @@ function cleanXmlString(str: string): string {
 function parseRssXml(xmlText: string, category: string): any[] {
   const items: any[] = [];
   const itemSplits = xmlText.split("<item>");
-  
+
   for (let i = 1; i < itemSplits.length; i++) {
     const itemXml = itemSplits[i].split("</item>")[0];
-    
+
     const titleMatch = itemXml.match(/<title>([\s\S]*?)<\/title>/);
     const linkMatch = itemXml.match(/<link>([\s\S]*?)<\/link>/);
     const pubDateMatch = itemXml.match(/<pubDate>([\s\S]*?)<\/pubDate>/);
@@ -82,7 +82,7 @@ function parseRssXml(xmlText: string, category: string): any[] {
     const fullTitle = titleMatch ? cleanXmlString(titleMatch[1]) : "";
     let title = fullTitle;
     let sourceName = sourceMatch ? cleanXmlString(sourceMatch[1]) : "Google News";
-    
+
     if (fullTitle.includes(" - ")) {
       const parts = fullTitle.split(" - ");
       sourceName = parts.pop() || sourceName;
@@ -108,15 +108,15 @@ async function cleanupOldArticles(daysToKeep: number = 30) {
     const cutOffDate = new Date();
     cutOffDate.setDate(cutOffDate.getDate() - daysToKeep);
     const cutOffIso = cutOffDate.toISOString();
-    
+
     const expiredSnap = await adminDb.collection("legal_news")
       .where("publishedAt", "<", cutOffIso)
       .get();
-      
+
     if (expiredSnap.empty) {
       return;
     }
-    
+
     console.log(`Cleaning up ${expiredSnap.size} expired legal news articles older than ${daysToKeep} days...`);
     const batch = adminDb.batch();
     expiredSnap.docs.forEach((doc) => {
@@ -133,29 +133,29 @@ export async function syncNewsWithRss(): Promise<{ success: boolean; count: numb
   try {
     console.log("Starting legal news RSS sync job...");
     let totalItemsAdded = 0;
-    
+
     // Process each category
     const categories = Object.keys(CATEGORY_MAP);
-    
+
     for (const catId of categories) {
       const { query } = CATEGORY_MAP[catId];
       const encodedQuery = encodeURIComponent(query);
       const googleRssUrl = `https://news.google.com/rss/search?q=${encodedQuery}&hl=en-IN&gl=IN&ceid=IN:en`;
-      
+
       try {
         const response = await fetch(googleRssUrl);
         if (!response.ok) {
           console.error(`Failed to fetch RSS for ${catId}: ${response.statusText}`);
           continue;
         }
-        
+
         const xmlText = await response.text();
         const items = parseRssXml(xmlText, catId);
-        
-        // Take top 30 articles from this fetch to store
-        const itemsToSave = items.slice(0, 30);
+
+        // Take top 15 articles from this fetch to store
+        const itemsToSave = items.slice(0, 15);
         if (itemsToSave.length === 0) continue;
-        
+
         // Save to firestore
         const batch = adminDb.batch();
         for (const item of itemsToSave) {
@@ -170,17 +170,17 @@ export async function syncNewsWithRss(): Promise<{ success: boolean; count: numb
         console.error(`Error syncing category ${catId}:`, err);
       }
     }
-    
+
     // Clean up articles older than 30 days
     await cleanupOldArticles(30);
-    
+
     // Update metadata document
     await adminDb.collection("metadata").doc("news_sync").set({
       lastSyncedAt: new Date().toISOString(),
       status: "success",
       totalCount: totalItemsAdded
     }, { merge: true });
-    
+
     console.log(`Legal news RSS sync completed. Total articles synced: ${totalItemsAdded}`);
     return { success: true, count: totalItemsAdded };
   } catch (error: any) {

@@ -11,11 +11,11 @@ export async function GET(req: NextRequest) {
     // 1. Lazy Sync check: check if we need to pull fresh articles
     let syncNeeded = false;
     let isDbEmpty = false;
-    
+
     try {
       const syncMetaRef = adminDb.collection("metadata").doc("news_sync");
       const doc = await syncMetaRef.get();
-      
+
       if (!doc.exists) {
         syncNeeded = true;
         isDbEmpty = true;
@@ -54,11 +54,11 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    // 2. Query Firestore (Fetch latest 500 articles)
-    // Ordered by publishedAt descending, limited to 500 to keep it highly performant
+    // 2. Query Firestore (Fetch latest 300 articles)
+    // Ordered by publishedAt descending, limited to 300 to keep it highly performant
     const newsSnap = await adminDb.collection("legal_news")
       .orderBy("publishedAt", "desc")
-      .limit(500)
+      .limit(300)
       .get();
 
     const allArticles: any[] = [];
