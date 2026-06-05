@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   FileText,
@@ -19,6 +19,9 @@ import {
   Newspaper,
 } from "lucide-react";
 import DashboardShell from "@/components/layout/DashboardShell";
+import { useAuth } from "@/context/AuthContext";
+import { doc, getDoc, setDoc } from "firebase/firestore";
+import { db } from "@/lib/firebase";
 import {
   ResponsiveContainer,
   AreaChart,
@@ -33,57 +36,150 @@ import {
   Pie,
 } from "recharts";
 
-const mockMonthlyData = [
-  { name: "Jan", documents: 12 },
-  { name: "Feb", documents: 19 },
-  { name: "Mar", documents: 15 },
-  { name: "Apr", documents: 27 },
-  { name: "May", documents: 32 },
-  { name: "Jun", documents: 45 },
-];
-
-const mockRiskData = [
-  { name: "High Risk", value: 4, color: "#ef4444" },
-  { name: "Medium Risk", value: 12, color: "#f59e0b" },
-  { name: "Low Risk", value: 38, color: "#10b981" },
-];
-
-const mockActivities = [
-  {
-    id: 1,
-    title: "Employment Agreement NDA",
-    status: "Analyzed",
-    risk: "Low Risk",
-    riskColor: "text-emerald-400 bg-emerald-400/10 border-emerald-400/20",
-    time: "2 hours ago",
-  },
-  {
-    id: 2,
-    title: "Commercial Property Lease",
-    status: "Analyzed",
-    risk: "High Risk",
-    riskColor: "text-red-400 bg-red-400/10 border-red-400/20",
-    time: "4 hours ago",
-  },
-  {
-    id: 3,
-    title: "RTI Draft - Property Dispute",
-    status: "Generated",
-    risk: "Compliant",
-    riskColor: "text-blue-400 bg-blue-400/10 border-blue-400/20",
-    time: "1 day ago",
-  },
-];
-
-const stats = [
-  { name: "Documents Processed", value: "54", icon: FileText, change: "+14% this month", color: "text-blue-400" },
-  { name: "Risk Alerts Flagged", value: "8", icon: AlertTriangle, change: "-12% improvement", color: "text-red-400" },
-  { name: "Latest Legal Briefs", value: "7 new", icon: Newspaper, change: "Updated today", color: "text-emerald-400" },
-  { name: "Resolved Enquiries", value: "142", icon: MessageSquare, change: "Chatbot assistance", color: "text-accent-gold" },
-];
-
 export default function Dashboard() {
-  const [activeTab, setActiveTab] = useState("all");
+  const { user } = useAuth();
+  const [mounted, setMounted] = useState(false);
+  const [dashboardData, setDashboardData] = useState<any>(null);
+  const [loadingData, setLoadingData] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!user) return;
+
+    async function fetchDashboard() {
+      if (!user) return;
+      try {
+        setLoadingData(true);
+        const docRef = doc(db, "user_dashboards", user.uid);
+        const docSnap = await getDoc(docRef);
+
+        if (docSnap.exists()) {
+          setDashboardData(docSnap.data());
+        } else {
+          // Initialize default document for new user (0 and empty values as requested)
+          const newDoc = {
+            documentsProcessed: 0,
+            riskAlertsFlagged: 0,
+            latestBriefsCount: 0,
+            resolvedEnquiries: 0,
+            monthlyActivity: [
+              { name: "Jan", documents: 0 },
+              { name: "Feb", documents: 0 },
+              { name: "Mar", documents: 0 },
+              { name: "Apr", documents: 0 },
+              { name: "May", documents: 0 },
+              { name: "Jun", documents: 0 }
+            ],
+            riskDistribution: [
+              { name: "High Risk", value: 0, color: "#ef4444" },
+              { name: "Medium Risk", value: 0, color: "#f59e0b" },
+              { name: "Low Risk", value: 0, color: "#10b981" }
+            ],
+            recentAudits: []
+          };
+          await setDoc(docRef, newDoc);
+          setDashboardData(newDoc);
+        }
+      } catch (error: any) {
+        console.warn("Failed to load dashboard statistics:", error);
+        setError(error.message || "Failed to load dashboard data.");
+      } finally {
+        setLoadingData(false);
+      }
+    }
+
+    fetchDashboard();
+  }, [user]);
+
+  if (error) {
+    return (
+      <DashboardShell>
+        <div className="flex flex-col items-center justify-center py-20 space-y-4">
+          <AlertTriangle className="w-12 h-12 text-accent-gold animate-pulse" />
+          <h2 className="text-xl font-playfair font-bold text-foreground">Database Access Error</h2>
+          <p className="text-xs text-text-muted max-w-md text-center leading-relaxed font-light">
+            {error.includes("permission") || error.includes("Permission")
+              ? "Database permission denied. Please verify that your Firestore Security Rules allow read/write access to the 'user_dashboards' collection."
+              : error}
+          </p>
+          <div className="text-[10px] text-text-muted font-sans mt-4 max-w-sm text-center bg-card-bg/50 border border-border-color p-3 rounded">
+            <strong>Troubleshooting Tip:</strong> Ensure that the Firestore Security Rules permit read/write access to the <code>user_dashboards</code> collection for authenticated users.
+          </div>
+        </div>
+      </DashboardShell>
+    );
+  }
+
+  if (loadingData || !dashboardData) {
+    return (
+      <DashboardShell>
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-border-color pb-6">
+          <div className="space-y-2">
+            <div className="h-8 w-48 bg-card-bg rounded animate-pulse" />
+            <div className="h-4 w-72 bg-card-bg rounded animate-pulse" />
+          </div>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
+          {[1, 2, 3, 4].map((i) => (
+            <div key={i} className="glass-card p-6 rounded-xl h-32 animate-pulse bg-card-bg/50" />
+          ))}
+        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mt-6">
+          <div className="lg:col-span-2 glass-card p-6 rounded-xl h-80 animate-pulse bg-card-bg/50" />
+          <div className="glass-card p-6 rounded-xl h-80 animate-pulse bg-card-bg/50" />
+        </div>
+      </DashboardShell>
+    );
+  }
+
+  const documentsProcessed = dashboardData.documentsProcessed || 0;
+  const riskAlertsFlagged = dashboardData.riskAlertsFlagged || 0;
+  const latestBriefsCount = dashboardData.latestBriefsCount || 0;
+  const resolvedEnquiries = dashboardData.resolvedEnquiries || 0;
+
+  const stats = [
+    {
+      name: "Documents Processed",
+      value: documentsProcessed.toString(),
+      icon: FileText,
+      change: documentsProcessed > 0 ? "+100% activity" : "No activity recorded",
+      color: "text-blue-400"
+    },
+    {
+      name: "Risk Alerts Flagged",
+      value: riskAlertsFlagged.toString(),
+      icon: AlertTriangle,
+      change: riskAlertsFlagged > 0 ? "attention required" : "No activity recorded / clean",
+      color: "text-red-400"
+    },
+    {
+      name: "Latest Legal Briefs",
+      value: latestBriefsCount > 0 ? `${latestBriefsCount} new` : "No activity recorded",
+      icon: Newspaper,
+      change: latestBriefsCount > 0 ? "Updated today" : "No activity recorded",
+      color: "text-emerald-400"
+    },
+    {
+      name: "Resolved Enquiries",
+      value: resolvedEnquiries.toString(),
+      icon: MessageSquare,
+      change: resolvedEnquiries > 0 ? "Chatbot assistance active" : "No activity recorded",
+      color: "text-accent-gold"
+    },
+  ];
+
+  const monthlyActivity = dashboardData.monthlyActivity || [];
+  const riskDistribution = dashboardData.riskDistribution || [];
+  const recentAudits = dashboardData.recentAudits || [];
+
+  const totalRiskValue = riskDistribution.reduce((acc: number, item: any) => acc + item.value, 0);
+  const displayRiskData = totalRiskValue > 0
+    ? riskDistribution
+    : [{ name: "No activity recorded", value: 1, color: "#374151" }]; // gray placeholder
 
   return (
     <DashboardShell>
@@ -157,23 +253,27 @@ export default function Dashboard() {
           </div>
 
           <div className="h-64 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={mockMonthlyData} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="colorDocs" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#d4af37" stopOpacity={0.2}/>
-                    <stop offset="95%" stopColor="#d4af37" stopOpacity={0}/>
-                  </linearGradient>
-                </defs>
-                <XAxis dataKey="name" stroke="#6b7280" fontSize={11} tickLine={false} axisLine={false} />
-                <YAxis stroke="#6b7280" fontSize={11} tickLine={false} axisLine={false} />
-                <Tooltip
-                  contentStyle={{ backgroundColor: "#12141c", borderColor: "#1e293b", color: "#f3f4f6" }}
-                  labelStyle={{ fontWeight: "bold", color: "#d4af37" }}
-                />
-                <Area type="monotone" dataKey="documents" stroke="#d4af37" strokeWidth={2} fillOpacity={1} fill="url(#colorDocs)" />
-              </AreaChart>
-            </ResponsiveContainer>
+            {mounted ? (
+              <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
+                <AreaChart data={monthlyActivity} margin={{ top: 10, right: 10, left: -20, bottom: 0 }}>
+                  <defs>
+                    <linearGradient id="colorDocs" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="5%" stopColor="#d4af37" stopOpacity={0.2} />
+                      <stop offset="95%" stopColor="#d4af37" stopOpacity={0} />
+                    </linearGradient>
+                  </defs>
+                  <XAxis dataKey="name" stroke="#6b7280" fontSize={11} tickLine={false} axisLine={false} />
+                  <YAxis stroke="#6b7280" fontSize={11} tickLine={false} axisLine={false} />
+                  <Tooltip
+                    contentStyle={{ backgroundColor: "#12141c", borderColor: "#1e293b", color: "#f3f4f6" }}
+                    labelStyle={{ fontWeight: "bold", color: "#d4af37" }}
+                  />
+                  <Area type="monotone" dataKey="documents" stroke="#d4af37" strokeWidth={2} fillOpacity={1} fill="url(#colorDocs)" />
+                </AreaChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="w-full h-full bg-card-bg/20 rounded animate-pulse" />
+            )}
           </div>
         </div>
 
@@ -185,42 +285,46 @@ export default function Dashboard() {
           </div>
 
           <div className="h-44 w-full flex items-center justify-center relative">
-            <ResponsiveContainer width="100%" height="100%">
-              <PieChart>
-                <Pie
-                  data={mockRiskData}
-                  cx="50%"
-                  cy="50%"
-                  innerRadius={50}
-                  outerRadius={70}
-                  paddingAngle={4}
-                  dataKey="value"
-                >
-                  {mockRiskData.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.color} />
-                  ))}
-                </Pie>
-                <Tooltip
-                  contentStyle={{ backgroundColor: "#12141c", borderColor: "#1e293b", color: "#f3f4f6" }}
-                />
-              </PieChart>
-            </ResponsiveContainer>
+            {mounted ? (
+              <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
+                <PieChart>
+                  <Pie
+                    data={displayRiskData}
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={50}
+                    outerRadius={70}
+                    paddingAngle={4}
+                    dataKey="value"
+                  >
+                    {displayRiskData.map((entry: any, index: number) => (
+                      <Cell key={`cell-${index}`} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip
+                    contentStyle={{ backgroundColor: "#12141c", borderColor: "#1e293b", color: "#f3f4f6" }}
+                  />
+                </PieChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="w-full h-full bg-card-bg/20 rounded animate-pulse" />
+            )}
             {/* Center text */}
             <div className="absolute flex flex-col items-center justify-center">
-              <span className="text-2xl font-bold">54</span>
-              <span className="text-[10px] text-text-muted uppercase font-semibold">Total Contracts</span>
+              <span className="text-2xl font-bold">{documentsProcessed}</span>
+              <span className="text-[10px] text-text-muted uppercase font-semibold">Total Drafts</span>
             </div>
           </div>
 
           <div className="space-y-2">
-            {mockRiskData.map((item, i) => (
+            {riskDistribution.map((item: any, i: number) => (
               <div key={i} className="flex items-center justify-between text-xs">
                 <div className="flex items-center gap-2">
                   <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: item.color }} />
                   <span className="text-text-muted">{item.name}</span>
                 </div>
                 <span className="font-semibold text-foreground">
-                  {Math.round((item.value / 54) * 100)}% ({item.value})
+                  {totalRiskValue > 0 ? `${Math.round((item.value / totalRiskValue) * 100)}% (${item.value})` : "0% (0)"}
                 </span>
               </div>
             ))}
@@ -297,25 +401,31 @@ export default function Dashboard() {
           <div className="space-y-4">
             <h3 className="font-semibold text-foreground">Recent Audits</h3>
             <div className="space-y-3">
-              {mockActivities.map((act) => (
-                <div key={act.id} className="p-3 rounded-lg bg-card-bg/50 border border-border-color/60 flex items-center justify-between text-sm">
-                  <div className="space-y-1">
-                    <p className="font-medium text-foreground">{act.title}</p>
-                    <div className="flex items-center gap-2 text-xs">
-                      <span className="text-text-muted font-light">{act.status}</span>
-                      <span className="text-[10px] text-text-muted font-light">•</span>
-                      <span className="text-text-muted font-light">{act.time}</span>
+              {recentAudits.length > 0 ? (
+                recentAudits.map((act: any) => (
+                  <div key={act.id} className="p-3 rounded-lg bg-card-bg/50 border border-border-color/60 flex items-center justify-between text-sm">
+                    <div className="space-y-1">
+                      <p className="font-medium text-foreground">{act.title}</p>
+                      <div className="flex items-center gap-2 text-xs">
+                        <span className="text-text-muted font-light">{act.status}</span>
+                        <span className="text-[10px] text-text-muted font-light">•</span>
+                        <span className="text-text-muted font-light">{act.time}</span>
+                      </div>
                     </div>
+                    <span className={`text-[10px] font-semibold px-2 py-0.5 rounded border uppercase tracking-wider ${act.riskColor}`}>
+                      {act.risk}
+                    </span>
                   </div>
-                  <span className={`text-[10px] font-semibold px-2 py-0.5 rounded border uppercase tracking-wider ${act.riskColor}`}>
-                    {act.risk}
-                  </span>
+                ))
+              ) : (
+                <div className="text-xs text-text-muted italic py-8 text-center bg-card-bg/30 border border-dashed border-border-color/40 rounded-lg">
+                  No activity recorded / No documents generated yet
                 </div>
-              ))}
+              )}
             </div>
           </div>
 
-          <Link href="/analyzer" className="mt-4 text-xs text-accent-gold hover:text-accent-gold-hover font-semibold flex items-center justify-center gap-1.5 transition">
+          <Link href="/forms" className="mt-4 text-xs text-accent-gold hover:text-accent-gold-hover font-semibold flex items-center justify-center gap-1.5 transition">
             View All Documents
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>

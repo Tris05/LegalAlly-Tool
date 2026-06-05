@@ -1,8 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   LayoutDashboard,
   FileText,
@@ -19,6 +19,7 @@ import {
   Search,
   LogOut,
   Newspaper,
+  RefreshCw,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 
@@ -28,15 +29,38 @@ const navigationItems = [
   { name: "Indian Law Knowledge Hub", href: "/knowledge-hub", icon: BookOpen },
   { name: "Case Law & Precedents", href: "/case-law", icon: Scale },
   { name: "Legal Chatbot", href: "/chatbot", icon: MessageSquare },
-  { name: "Smart Legal Forms", href: "/forms", icon: FileEdit },
+  { name: "Legal Document Drafting Assistant", href: "/forms", icon: FileEdit },
   { name: "Procedure Navigator", href: "/procedures", icon: Compass },
   { name: "Latest Legal News", href: "/news", icon: Newspaper },
 ];
 
 export default function DashboardShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { user, logout } = useAuth();
+  const router = useRouter();
+  const { user, loading, logout } = useAuth();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!loading && !user) {
+      router.push("/login");
+    }
+  }, [user, loading, router]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex flex-col items-center justify-center space-y-4">
+        <RefreshCw className="w-8 h-8 text-accent-gold animate-spin" />
+        <p className="text-text-muted text-sm font-light">Loading platform context...</p>
+      </div>
+    );
+  }
+
+  if (!user) {
+    return null; // Prevent flash of page content before redirect
+  }
+
+  const displayName = user?.displayName || (user?.email ? user.email.split("@")[0] : "Counsel");
+  const initials = displayName.slice(0, 2).toUpperCase();
 
   return (
     <div className="min-h-screen bg-background flex flex-col">
@@ -79,14 +103,14 @@ export default function DashboardShell({ children }: { children: React.ReactNode
 
           <div className="h-6 w-[1px] bg-border-color" />
 
-          {/* User Profile / Mock Profile */}
+          {/* User Profile */}
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-full bg-accent-bronze/30 border border-accent-gold/40 flex items-center justify-center text-accent-gold font-semibold text-sm">
-              {user?.email ? user.email.slice(0, 2).toUpperCase() : "JD"}
+              {initials}
             </div>
             <div className="hidden lg:block text-left">
               <p className="text-xs font-semibold text-foreground">
-                {user?.email ? user.email.split("@")[0] : "Guest Counsel"}
+                {displayName}
               </p>
               <p className="text-[10px] text-text-muted uppercase tracking-wider font-semibold">
                 Indian Jurisdiction

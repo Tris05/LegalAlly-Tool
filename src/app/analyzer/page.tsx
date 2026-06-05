@@ -22,6 +22,11 @@ export default function DocumentAnalyzer() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState("");
+  const [mounted, setMounted] = useState(false);
+
+  React.useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
@@ -165,23 +170,27 @@ export default function DocumentAnalyzer() {
               {/* Risk Gauge */}
               <div className="flex flex-col items-center space-y-3">
                 <div className="w-32 h-32 relative flex items-center justify-center">
-                  <ResponsiveContainer width="100%" height="100%">
-                    <PieChart>
-                      <Pie
-                        data={getGaugeData(result.riskScore || 0)}
-                        cx="50%"
-                        cy="50%"
-                        innerRadius={40}
-                        outerRadius={50}
-                        startAngle={180}
-                        endAngle={-180}
-                        dataKey="value"
-                      >
-                        <Cell fill={result.riskScore > 60 ? "#ef4444" : result.riskScore > 30 ? "#f59e0b" : "#10b981"} />
-                        <Cell fill="#1e293b" />
-                      </Pie>
-                    </PieChart>
-                  </ResponsiveContainer>
+                  {mounted ? (
+                    <ResponsiveContainer width="100%" height="100%">
+                      <PieChart>
+                        <Pie
+                          data={getGaugeData(result.riskScore || 0)}
+                          cx="50%"
+                          cy="50%"
+                          innerRadius={40}
+                          outerRadius={50}
+                          startAngle={180}
+                          endAngle={-180}
+                          dataKey="value"
+                        >
+                          <Cell fill={result.riskScore > 60 ? "#ef4444" : result.riskScore > 30 ? "#f59e0b" : "#10b981"} />
+                          <Cell fill="#1e293b" />
+                        </Pie>
+                      </PieChart>
+                    </ResponsiveContainer>
+                  ) : (
+                    <div className="w-full h-full bg-card-bg/20 rounded animate-pulse" />
+                  )}
                   <div className="absolute flex flex-col items-center justify-center">
                     <span className="text-2xl font-bold text-foreground">{result.riskScore || 0}%</span>
                     <span className="text-[8px] text-text-muted uppercase font-semibold">Risk Index</span>

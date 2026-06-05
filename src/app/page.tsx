@@ -39,8 +39,8 @@ export default function Home() {
       color: "text-pink-400",
     },
     {
-      title: "Smart Legal Forms",
-      description: "Interactive multi-step wizard to guide you in filling Rent Agreements, Affidavits, and RTI applications.",
+      title: "Legal Document Drafting Assistant",
+      description: "Draft Indian law compliant legal documents like RTI applications, consumer complaints, agreements, and affidavits with a premium signature-overlay print engine.",
       icon: FileEdit,
       color: "text-cyan-400",
     },
