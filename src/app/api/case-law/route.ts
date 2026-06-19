@@ -1,84 +1,162 @@
 import { NextRequest, NextResponse } from "next/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
-
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "mock-api-key");
 
 export async function POST(req: NextRequest) {
   try {
-    const { query } = await req.json();
+    const body = await req.json();
+    const { action } = body;
 
-    if (!query) {
-      return NextResponse.json({ error: "Empty search query provided" }, { status: 400 });
-    }
-
-    const systemPrompt = `
-      You are an expert legal researcher specializing in Indian judicial precedents (Supreme Court and High Court judgments).
-      Analyze the case query: "${query}" and return a structured case law briefing in JSON format.
-      
-      The JSON response MUST match this structure EXACTLY:
-      {
-        "caseTitle": "Full Case Title (e.g. K.S. Puttaswamy & Anr. v. Union of India & Ors.)",
-        "citation": "Official Citation (e.g. (2017) 10 SCC 1)",
-        "court": "Name of the Court (e.g. Supreme Court of India)",
-        "bench": "Names of Judges (e.g. 9-Judge Bench)",
-        "judgmentDate": "Date of Judgment (e.g. August 24, 2017)",
-        "summary": "Clear, plain-English summary of the dispute, issues raised, and final decision.",
-        "keyPrinciples": [
-          "Principle 1 (e.g., Right to privacy is a fundamental right under Article 21)",
-          "Principle 2"
-        ],
-        "similarCases": [
-          {
-            "title": "Title of similar case",
-            "relationship": "Why this case is similar or how it relates."
-          }
-        ]
+    // Check backend health
+    const backendHealthUrl = "http://127.0.0.1:8000/health";
+    let backendOnline = false;
+    try {
+      const healthCheck = await fetch(backendHealthUrl, { signal: AbortSignal.timeout(2000) });
+      if (healthCheck.ok) {
+        backendOnline = true;
       }
-      
-      Return ONLY raw JSON. No markdown backticks.
-    `;
-
-    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
-    const result = await model.generateContent({
-      contents: [{ role: "user", parts: [{ text: systemPrompt }] }],
-      generationConfig: { responseMimeType: "application/json" },
-    });
-
-    const parsedData = JSON.parse(result.response.text());
-    return NextResponse.json({ success: true, data: parsedData });
-  } catch (error: any) {
-    console.error("API Case Law error:", error);
-
-    if (process.env.GEMINI_API_KEY === "mock_gemini_api_key_to_be_replaced_by_user" || !process.env.GEMINI_API_KEY) {
-      return NextResponse.json({
-        success: true,
-        isDemo: true,
-        data: {
-          caseTitle: "Justice K. S. Puttaswamy (Retd.) v. Union of India",
-          citation: "(2017) 10 SCC 1",
-          court: "Supreme Court of India",
-          bench: "9-Judge Constitutional Bench",
-          judgmentDate: "August 24, 2017",
-          summary: "A landmark judgment in which the Supreme Court unanimously held that the Right to Privacy is a fundamental right protected under Part III of the Constitution of India, primarily as an intrinsic part of the right to life and personal liberty under Article 21.",
-          keyPrinciples: [
-            "Privacy is an inalienable right inherent in human dignity and is a part of Article 21.",
-            "Any state intrusion into privacy must pass a three-fold test: legality, legitimate state aim, and proportionality.",
-            "Overruled previous judgments in M.P. Sharma (1954) and Kharak Singh (1962) to the extent that they held privacy was not a fundamental right."
-          ],
-          similarCases: [
-            {
-              title: "Navtej Singh Johar v. Union of India (2018)",
-              relationship: "Relied on Puttaswamy's privacy doctrine to strike down Section 377 of the IPC, recognizing sexual autonomy as an element of privacy."
-            },
-            {
-              title: "Joseph Shine v. Union of India (2018)",
-              relationship: "Used the fundamental right to privacy to strike down Section 497 of the IPC (adultery law), holding that the state cannot police private matrimonial choices."
-            }
-          ]
-        }
-      });
+    } catch (e) {
+      backendOnline = false;
     }
 
-    return NextResponse.json({ error: error.message || "Failed to search case law" }, { status: 500 });
+    if (!backendOnline) {
+      return NextResponse.json({
+        success: false,
+        error: "FastAPI Backend is Offline. Please run the backend server using 'backend\\run_backend.bat' in your workspace folder."
+      }, { status: 503 });
+    }
+
+    // 1. Search action
+    if (action === "search") {
+      const { query, page = 1, page_size = 10, search_mode = "keyword" } = body;
+      const res = await fetch("http://127.0.0.1:8000/search-judgments", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ query, page, page_size, search_mode }),
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(errText || "Search request failed on backend");
+      }
+      const data = await res.json();
+      return NextResponse.json(data);
+    } 
+    
+    // 2. Enrich action
+    if (action === "enrich") {
+      const { id } = body;
+      if (!id) {
+        return NextResponse.json({ success: false, error: "Missing judgment ID" }, { status: 400 });
+      }
+      const res = await fetch(`http://127.0.0.1:8000/judgments/${id}/enrich`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" }
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(errText || "Enrichment request failed on backend");
+      }
+      const data = await res.json();
+      return NextResponse.json(data);
+    }
+
+    // 3. Get detailed judgment action
+    if (action === "get") {
+      const { id } = body;
+      if (!id) {
+        return NextResponse.json({ success: false, error: "Missing judgment ID" }, { status: 400 });
+      }
+      const res = await fetch(`http://127.0.0.1:8000/judgments/${id}`);
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(errText || "Get details request failed on backend");
+      }
+      const data = await res.json();
+      return NextResponse.json(data);
+    }
+
+    // 4. Sync Status action
+    if (action === "sync_status") {
+      const res = await fetch("http://127.0.0.1:8000/judgments/sync/status");
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(errText || "Failed to fetch sync status");
+      }
+      const data = await res.json();
+      return NextResponse.json(data);
+    }
+
+    // 5. Sync Start action
+    if (action === "sync_start") {
+      const res = await fetch("http://127.0.0.1:8000/judgments/sync/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" }
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(errText || "Failed to start sync pipeline");
+      }
+      const data = await res.json();
+      return NextResponse.json(data);
+    }
+
+    // 6. Sync Stop action
+    if (action === "sync_stop") {
+      const res = await fetch("http://127.0.0.1:8000/judgments/sync/stop", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" }
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(errText || "Failed to stop sync pipeline");
+      }
+      const data = await res.json();
+      return NextResponse.json(data);
+    }
+
+    // 7. Rebuild Index action
+    if (action === "rebuild_index") {
+      const res = await fetch("http://127.0.0.1:8000/judgments/sync/rebuild-index", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" }
+      });
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(errText || "Failed to trigger index rebuild");
+      }
+      const data = await res.json();
+      return NextResponse.json(data);
+    }
+
+    // 4. Default legacy action (query search and return first case details)
+    const { query } = body;
+    if (!query) {
+      return NextResponse.json({ success: false, error: "No query or action provided" }, { status: 400 });
+    }
+    
+    const res = await fetch("http://127.0.0.1:8000/search-judgments", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query, page: 1, page_size: 1 }),
+    });
+    if (!res.ok) {
+      const errText = await res.text();
+      throw new Error(errText || "Search request failed on backend");
+    }
+    const data = await res.json();
+    if (data.results && data.results.length > 0) {
+      const firstId = data.results[0].id;
+      const detailRes = await fetch(`http://127.0.0.1:8000/judgments/${firstId}`);
+      if (!detailRes.ok) {
+        throw new Error("Failed to retrieve matching case details");
+      }
+      const detailData = await detailRes.json();
+      // Format as expected by legacy client
+      return NextResponse.json({ success: true, data: detailData.judgment });
+    } else {
+      return NextResponse.json({ success: false, error: "No matching case found" });
+    }
+
+  } catch (error: any) {
+    console.error("API Case Law proxy error:", error);
+    return NextResponse.json({ success: false, error: error.message || "Failed to communicate with API" }, { status: 500 });
   }
 }

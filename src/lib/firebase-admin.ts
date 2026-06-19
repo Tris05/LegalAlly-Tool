@@ -1,4 +1,7 @@
-import * as admin from "firebase-admin";
+import { initializeApp, getApps, cert } from "firebase-admin/app";
+import { getAuth } from "firebase-admin/auth";
+import { getFirestore } from "firebase-admin/firestore";
+import { getStorage } from "firebase-admin/storage";
 
 const getDecryptedPrivateKey = () => {
   const privateKey = process.env.FIREBASE_PRIVATE_KEY;
@@ -14,16 +17,16 @@ const adminConfig = {
 };
 
 // Initialize Firebase Admin
-if (admin.apps.length === 0) {
+if (getApps().length === 0) {
   try {
     if (adminConfig.clientEmail && adminConfig.privateKey) {
-      admin.initializeApp({
-        credential: admin.credential.cert(adminConfig as admin.ServiceAccount),
+      initializeApp({
+        credential: cert(adminConfig),
         storageBucket: `${adminConfig.projectId}.appspot.com`,
       });
     } else {
       // Fallback for build phase or development default credentials
-      admin.initializeApp({
+      initializeApp({
         projectId: adminConfig.projectId || "mock-project-id",
       });
     }
@@ -32,7 +35,7 @@ if (admin.apps.length === 0) {
   }
 }
 
-export const adminAuth = admin.auth();
-export const adminDb = admin.firestore();
-export const adminStorage = admin.storage();
-export default admin;
+export const adminAuth = getAuth();
+export const adminDb = getFirestore();
+export const adminStorage = getStorage();
+

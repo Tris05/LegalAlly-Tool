@@ -180,7 +180,7 @@ export default function LegalNews() {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {news.map((item) => (
               <div
-                key={item.id}
+                key={item.id || item.guid}
                 className="glass-card p-6 rounded-xl flex flex-col justify-between hover:border-accent-gold/40 transition-all border border-border-color"
               >
                 <div className="space-y-3">

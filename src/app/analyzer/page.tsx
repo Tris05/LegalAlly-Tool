@@ -23,6 +23,7 @@ export default function DocumentAnalyzer() {
   const [result, setResult] = useState<any>(null);
   const [error, setError] = useState("");
   const [mounted, setMounted] = useState(false);
+  const [progressMessage, setProgressMessage] = useState("");
 
   React.useEffect(() => {
     setMounted(true);
@@ -45,6 +46,7 @@ export default function DocumentAnalyzer() {
     setLoading(true);
     setError("");
     setResult(null);
+    setProgressMessage("Uploading document...");
 
     try {
       const formData = new FormData();
@@ -55,12 +57,71 @@ export default function DocumentAnalyzer() {
         body: formData,
       });
 
-      const data = await res.json();
-      if (!res.ok || !data.success) {
-        throw new Error(data.error || "Failed to analyze document");
+      if (!res.ok) {
+        let errMsg = "Failed to analyze document";
+        try {
+          const errData = await res.json();
+          errMsg = errData.error || errMsg;
+        } catch (e) {
+          try {
+            errMsg = await res.text();
+          } catch (t) {}
+        }
+        throw new Error(errMsg);
       }
 
-      setResult(data.data);
+      const reader = res.body?.getReader();
+      if (!reader) {
+        throw new Error("Response body is not readable");
+      }
+
+      const decoder = new TextDecoder();
+      let buffer = "";
+
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+
+        buffer += decoder.decode(value, { stream: true });
+        const lines = buffer.split("\n");
+
+        // Keep the last partial line in the buffer
+        buffer = lines.pop() || "";
+
+        for (const line of lines) {
+          const trimmed = line.trim();
+          if (!trimmed) continue;
+
+          try {
+            const parsed = JSON.parse(trimmed);
+            if (parsed.status === "progress") {
+              setProgressMessage(parsed.message || "");
+            } else if (parsed.status === "complete") {
+              setResult(parsed.data);
+            } else if (parsed.status === "error") {
+              throw new Error(parsed.message || "Failed to analyze document");
+            }
+          } catch (jsonErr: any) {
+            console.error("Failed to parse stream line:", trimmed, jsonErr);
+            // If it's a custom error thrown above, rethrow it
+            if (jsonErr.message && !jsonErr.message.startsWith("Unexpected token") && !jsonErr.message.startsWith("JSON.parse")) {
+              throw jsonErr;
+            }
+          }
+        }
+      }
+
+      // Parse any remaining buffer
+      if (buffer.trim()) {
+        try {
+          const parsed = JSON.parse(buffer.trim());
+          if (parsed.status === "complete") {
+            setResult(parsed.data);
+          } else if (parsed.status === "error") {
+            throw new Error(parsed.message || "Failed to analyze document");
+          }
+        } catch (e) {}
+      }
     } catch (err: any) {
       console.error(err);
       setError(err.message || "An unexpected error occurred.");
@@ -245,7 +306,9 @@ export default function DocumentAnalyzer() {
             <div className="glass-card p-12 rounded-xl text-center space-y-6 flex flex-col items-center justify-center min-h-[300px] animate-pulse-gold">
               <Activity className="w-12 h-12 text-accent-gold animate-spin" />
               <div className="space-y-2">
-                <h3 className="font-semibold text-foreground">Reviewing Document Structure...</h3>
+                <h3 className="font-semibold text-foreground">
+                  {progressMessage || "Reviewing Document Structure..."}
+                </h3>
                 <p className="text-xs text-text-muted max-w-sm font-light">
                   Extracting text buffers, calculating liability ratios, evaluating restrictive agreements, and parsing Indian regulatory obligations.
                 </p>
@@ -262,7 +325,7 @@ export default function DocumentAnalyzer() {
                   Plain-English Summary
                 </h3>
                 <p className="text-sm text-foreground/90 font-light leading-relaxed">
-                  {result.summary}
+                  {result.summary || (typeof result.explanation === 'object' ? (result.explanation.plainExplanation || result.explanation.overview || JSON.stringify(result.explanation)) : result.explanation)}
                 </p>
               </div>
 

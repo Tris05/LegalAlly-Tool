@@ -1,0 +1,2117 @@
+{
+  "clauseLibrary": [
+    {
+      "id": 1,
+      "clauseType": "Parties",
+      "description": "Identifies the legal entities or individuals entering into the agreement, including their full legal names, registered addresses, and legal status (individual, company, LLP, etc.).",
+      "purpose": "Establishes who is bound by the contract and creates legal privity between the contracting parties.",
+      "commonKeywords": [
+        "THIS AGREEMENT is entered into",
+        "BETWEEN",
+        "hereinafter referred to as",
+        "represented by",
+        "registered office",
+        "Party of the First Part",
+        "Party of the Second Part",
+        "Pvt Ltd",
+        "LLP",
+        "proprietor",
+        "authorized signatory"
+      ],
+      "examplePhrases": [
+        "THIS AGREEMENT is entered into between ABC Pvt Ltd, a company incorporated under the Companies Act, 2013, having its registered office at...",
+        "BETWEEN: [Name], son/daughter of [Name], residing at...",
+        "hereinafter referred to as the 'Service Provider' (which expression shall, unless repugnant to the context, include its successors and assigns)",
+        "represented by its authorized signatory Mr./Ms. ___",
+        "Party of the First Part / Party of the Second Part"
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "NDA",
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Vendor Agreement",
+        "Employment Contract",
+        "Rent Agreement",
+        "Leave & License Agreement",
+        "Sale Deed",
+        "Court Order / Judgment"
+      ]
+    },
+    {
+      "id": 2,
+      "clauseType": "Definitions",
+      "description": "Provides precise meanings for key terms used throughout the document to avoid ambiguity. Under Indian drafting convention, defined terms are capitalized wherever used.",
+      "purpose": "Ensures consistent interpretation of technical, commercial, or legal terms across the document and reduces disputes arising from ambiguity.",
+      "commonKeywords": [
+        "means",
+        "shall mean",
+        "shall include",
+        "as defined herein",
+        "for the purpose of this Agreement",
+        "defined terms",
+        "interpretation",
+        "unless the context otherwise requires"
+      ],
+      "examplePhrases": [
+        "\"Confidential Information\" shall mean and include all information disclosed by one Party to the other...",
+        "\"Services\" means the services described in Schedule I hereto.",
+        "For the purposes of this Agreement, the following terms shall have the meanings ascribed to them hereunder.",
+        "\"Effective Date\" shall mean the date first written above.",
+        "Unless the context otherwise requires, words in the singular shall include the plural."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "NDA",
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Vendor Agreement",
+        "Employment Contract",
+        "Rent Agreement",
+        "Leave & License Agreement",
+        "Sale Deed"
+      ]
+    },
+    {
+      "id": 3,
+      "clauseType": "Purpose / Recitals",
+      "description": "Sets out the background, context, and intention of the parties for entering into the agreement. Often preceded by 'WHEREAS' clauses in Indian legal drafting.",
+      "purpose": "Provides interpretive context and background narrative to the agreement; courts may refer to recitals to understand the commercial intent.",
+      "commonKeywords": [
+        "WHEREAS",
+        "WITNESSETH",
+        "NOW THEREFORE",
+        "background",
+        "recital",
+        "in consideration of",
+        "the parties have agreed",
+        "it is hereby agreed"
+      ],
+      "examplePhrases": [
+        "WHEREAS, the Company is engaged in the business of...",
+        "WHEREAS, the Service Provider has the requisite expertise and capability to provide...",
+        "NOW THEREFORE, in consideration of the mutual covenants and agreements contained herein, the parties agree as follows:",
+        "WITNESSETH that in consideration of the premises and mutual covenants herein...",
+        "The parties enter into this Agreement for the purpose of..."
+      ],
+      "riskIfMissing": "Low",
+      "applicableDocuments": [
+        "NDA",
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Vendor Agreement",
+        "Employment Contract",
+        "Rent Agreement",
+        "Leave & License Agreement",
+        "Sale Deed"
+      ]
+    },
+    {
+      "id": 4,
+      "clauseType": "Effective Date",
+      "description": "Specifies the date from which the agreement becomes operative and enforceable between the parties.",
+      "purpose": "Determines when rights and obligations under the contract commence, which is critical for computing timelines, notice periods, and term durations.",
+      "commonKeywords": [
+        "effective date",
+        "commencement date",
+        "with effect from",
+        "date of execution",
+        "comes into force",
+        "operative from",
+        "deemed to have commenced"
+      ],
+      "examplePhrases": [
+        "This Agreement shall be effective from _____ (the 'Effective Date').",
+        "The Agreement shall come into force with effect from the date of signing.",
+        "Notwithstanding the date of execution, this Agreement shall be deemed to have commenced on...",
+        "The obligations under this Agreement shall be operative from ___."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "NDA",
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Vendor Agreement",
+        "Employment Contract",
+        "Rent Agreement",
+        "Leave & License Agreement",
+        "Sale Deed"
+      ]
+    },
+    {
+      "id": 5,
+      "clauseType": "Term / Duration",
+      "description": "Defines the duration for which the agreement remains valid, including start date, end date, and any provisions for renewal or extension.",
+      "purpose": "Sets the contractual lifespan and determines when obligations expire, crucial for planning and compliance under Indian contract law.",
+      "commonKeywords": [
+        "term",
+        "duration",
+        "period of agreement",
+        "valid for",
+        "unless earlier terminated",
+        "initial term",
+        "renewal term",
+        "expiry",
+        "subsisting"
+      ],
+      "examplePhrases": [
+        "This Agreement shall remain in force for a period of ___ years/months from the Effective Date.",
+        "Unless earlier terminated in accordance with the provisions hereof, this Agreement shall subsist for...",
+        "The initial term of this Agreement shall be ___, which may be renewed for a further period of ___ upon mutual written consent.",
+        "This Agreement shall expire upon completion of the Services."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "NDA",
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Employment Contract",
+        "Rent Agreement",
+        "Leave & License Agreement"
+      ]
+    },
+    {
+      "id": 6,
+      "clauseType": "Scope of Services",
+      "description": "Describes in detail the nature, extent, and boundaries of services to be rendered by one party to the other.",
+      "purpose": "Prevents scope creep, sets clear expectations, and defines the obligations of the service provider under the agreement.",
+      "commonKeywords": [
+        "scope of work",
+        "scope of services",
+        "nature of services",
+        "services to be rendered",
+        "shall provide",
+        "undertakes to perform",
+        "as more particularly described in Schedule",
+        "professional services"
+      ],
+      "examplePhrases": [
+        "The Service Provider shall render the following services as more particularly described in Schedule I hereto.",
+        "The scope of work shall include but not be limited to...",
+        "The Consultant shall provide professional advisory services in the field of...",
+        "The Freelancer agrees to perform and deliver the services as set out in the Statement of Work annexed hereto.",
+        "Any additional services beyond the agreed scope shall require a separate written authorization."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Vendor Agreement"
+      ]
+    },
+    {
+      "id": 7,
+      "clauseType": "Deliverables",
+      "description": "Specifies the tangible or intangible outputs, products, reports, or results that the service provider must produce and hand over to the client.",
+      "purpose": "Creates measurable obligations and clear acceptance benchmarks, reducing disputes about whether contractual duties have been fulfilled.",
+      "commonKeywords": [
+        "deliverables",
+        "output",
+        "delivery schedule",
+        "hand over",
+        "submit",
+        "final deliverable",
+        "interim deliverable",
+        "delivery timeline",
+        "as per Schedule"
+      ],
+      "examplePhrases": [
+        "The Service Provider shall deliver the following Deliverables within the timelines specified in Schedule II.",
+        "All deliverables shall be submitted in the format and manner as agreed between the parties.",
+        "The Freelancer shall hand over all final deliverables free from defects and as per specifications.",
+        "Delivery of the Deliverables shall be deemed complete only upon written acceptance by the Client.",
+        "Interim deliverables shall be reviewed within ___ business days of submission."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Vendor Agreement"
+      ]
+    },
+    {
+      "id": 8,
+      "clauseType": "Performance Obligations",
+      "description": "Sets out the specific duties, standards of performance, and quality benchmarks each party must meet under the agreement.",
+      "purpose": "Establishes accountability and measurable standards to determine whether a party is in breach of contract.",
+      "commonKeywords": [
+        "shall perform",
+        "performance standard",
+        "best efforts",
+        "due diligence",
+        "professional manner",
+        "in accordance with",
+        "comply with",
+        "obligations",
+        "SLA",
+        "service levels"
+      ],
+      "examplePhrases": [
+        "The Service Provider shall perform the Services with due diligence and in a professional manner.",
+        "The Vendor shall comply with all applicable laws and standards in the performance of its obligations.",
+        "All services shall be performed in accordance with the Service Level Agreement (SLA) annexed as Schedule III.",
+        "The parties shall use their best efforts to fulfill their respective obligations under this Agreement.",
+        "The Consultant shall devote adequate time and resources to ensure timely and quality performance."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement"
+      ]
+    },
+    {
+      "id": 9,
+      "clauseType": "Milestones",
+      "description": "Identifies specific interim targets, dates, or project phases that must be achieved during the contract period.",
+      "purpose": "Enables progress tracking, ties payment tranches to completion events, and provides early warning of contractual delays.",
+      "commonKeywords": [
+        "milestone",
+        "milestone date",
+        "project phase",
+        "completion of phase",
+        "upon achievement of",
+        "milestone payment",
+        "target date",
+        "scheduled completion"
+      ],
+      "examplePhrases": [
+        "Payment shall be released upon successful completion of each milestone as set out in Schedule I.",
+        "The parties shall review progress against milestones on a monthly basis.",
+        "In the event of a delay in achieving a milestone, the Service Provider shall notify the Client within ___ days.",
+        "Milestone 1: Completion of design phase by ___; Milestone 2: Delivery of prototype by ___.",
+        "Time shall be of the essence with respect to all milestone dates."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement"
+      ]
+    },
+    {
+      "id": 10,
+      "clauseType": "Acceptance Criteria",
+      "description": "Defines the standards, tests, or conditions that deliverables must satisfy before they are deemed accepted by the client.",
+      "purpose": "Prevents disputes about quality and completion by establishing objective, pre-agreed criteria for acceptance or rejection.",
+      "commonKeywords": [
+        "acceptance criteria",
+        "acceptance testing",
+        "deemed accepted",
+        "reviewed and approved",
+        "written acceptance",
+        "rejection",
+        "non-conforming",
+        "punch list",
+        "sign-off"
+      ],
+      "examplePhrases": [
+        "Deliverables shall be deemed accepted if the Client does not raise objections within ___ business days of delivery.",
+        "The Client shall conduct acceptance testing within ___ days of receipt of the Deliverable.",
+        "A Deliverable shall be deemed rejected if it fails to meet the Acceptance Criteria set out in Schedule II.",
+        "Written sign-off by the Client's authorized representative shall constitute acceptance of the Deliverable.",
+        "In case of rejection, the Service Provider shall rectify deficiencies within ___ days at no additional cost."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement"
+      ]
+    },
+    {
+      "id": 11,
+      "clauseType": "Payment Terms",
+      "description": "Specifies the schedule, mode, currency, and conditions under which payments are to be made between the parties.",
+      "purpose": "Regulates the financial flow of the contract and reduces payment disputes by establishing clear timelines and mechanisms.",
+      "commonKeywords": [
+        "payment terms",
+        "due and payable",
+        "within ___ days",
+        "upon receipt of invoice",
+        "advance payment",
+        "installment",
+        "milestone-based payment",
+        "NEFT",
+        "RTGS",
+        "bank transfer",
+        "mode of payment"
+      ],
+      "examplePhrases": [
+        "The Client shall pay the Service Provider within ___ days of receipt of a valid invoice.",
+        "Payment shall be made by NEFT/RTGS to the bank account specified by the Service Provider.",
+        "An advance of ___% of the total contract value shall be paid upon execution of this Agreement.",
+        "All payments shall be in Indian Rupees unless otherwise agreed in writing.",
+        "Payment shall be milestone-based as per the schedule set out in Schedule I."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Vendor Agreement"
+      ]
+    },
+    {
+      "id": 12,
+      "clauseType": "Pricing / Fees",
+      "description": "States the agreed price, fee structure, rate card, or pricing formula applicable to the services or goods provided.",
+      "purpose": "Eliminates ambiguity about consideration payable and forms a key component of the enforceable contract under the Indian Contract Act, 1872.",
+      "commonKeywords": [
+        "fee",
+        "charges",
+        "consideration",
+        "rate",
+        "total contract value",
+        "lump sum",
+        "per diem",
+        "monthly retainer",
+        "exclusive of taxes",
+        "all-inclusive",
+        "price revision"
+      ],
+      "examplePhrases": [
+        "The total fees payable under this Agreement shall be INR ___ (Rupees ___ only), exclusive of applicable taxes.",
+        "The Service Provider's fees shall be at the rate of INR ___ per hour/day/month.",
+        "The agreed consideration for the Services is a lump sum of INR ___, payable as per the Payment Schedule.",
+        "Prices shall remain fixed for the Term and shall not be subject to revision without mutual written agreement.",
+        "The fee structure is detailed in Exhibit A annexed hereto."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Vendor Agreement"
+      ]
+    },
+    {
+      "id": 13,
+      "clauseType": "Invoicing",
+      "description": "Governs the process of raising, format, frequency, and submission of invoices for services rendered or goods delivered.",
+      "purpose": "Ensures proper documentation for GST compliance under the CGST Act, 2017 and provides a clear audit trail for payments.",
+      "commonKeywords": [
+        "invoice",
+        "tax invoice",
+        "GST invoice",
+        "GSTIN",
+        "raise invoice",
+        "invoice date",
+        "billing cycle",
+        "monthly billing",
+        "proforma invoice",
+        "dispute of invoice"
+      ],
+      "examplePhrases": [
+        "The Service Provider shall raise GST-compliant tax invoices on a monthly basis.",
+        "Each invoice shall contain the GSTIN of both parties, invoice number, description of services, and applicable GST.",
+        "The Client shall have the right to dispute an invoice within ___ business days of receipt.",
+        "Invoices shall be submitted electronically to the designated email address of the Client.",
+        "Undisputed portions of invoices shall be paid within the stipulated payment period."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement"
+      ]
+    },
+    {
+      "id": 14,
+      "clauseType": "Taxes",
+      "description": "Allocates tax liabilities between the parties, including GST, TDS, income tax, and any other applicable levies under Indian law.",
+      "purpose": "Prevents disputes about tax bearing and ensures compliance with the Income Tax Act, 1961 and GST laws.",
+      "commonKeywords": [
+        "GST",
+        "TDS",
+        "tax deducted at source",
+        "applicable taxes",
+        "exclusive of tax",
+        "inclusive of tax",
+        "GSTIN",
+        "Form 16A",
+        "withholding tax",
+        "indirect taxes",
+        "levies"
+      ],
+      "examplePhrases": [
+        "All fees stated herein are exclusive of GST, which shall be charged additionally at the applicable rate.",
+        "The Client shall deduct TDS at the applicable rate under the Income Tax Act, 1961 and provide Form 16A.",
+        "Each party shall be responsible for taxes on its own income.",
+        "GST shall be paid by the Client over and above the agreed fees upon production of a valid tax invoice.",
+        "Any withholding taxes deducted shall be promptly deposited with the relevant tax authorities."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Vendor Agreement"
+      ]
+    },
+    {
+      "id": 15,
+      "clauseType": "Refunds",
+      "description": "Governs the conditions, process, and timeline under which amounts paid may be refunded to the paying party.",
+      "purpose": "Protects the payer from financial loss in case of non-performance, cancellation, or deficiency in service.",
+      "commonKeywords": [
+        "refund",
+        "refund policy",
+        "non-refundable",
+        "repayable",
+        "credit note",
+        "return of advance",
+        "prorated refund",
+        "deduction from refund"
+      ],
+      "examplePhrases": [
+        "Any advance paid shall be refunded within ___ days of termination, subject to deduction of costs incurred.",
+        "The advance payment is non-refundable in the event of termination by the Client.",
+        "Refunds, if applicable, shall be processed within ___ working days via NEFT to the original payment account.",
+        "In case of cancellation by the Service Provider, a full refund of amounts received shall be made.",
+        "No refund shall be due once the Services have been substantially performed."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement"
+      ]
+    },
+    {
+      "id": 16,
+      "clauseType": "Late Payment Charges",
+      "description": "Specifies the interest rate or penalty applicable when a party fails to make payment within the agreed timeframe.",
+      "purpose": "Incentivizes timely payment and provides a remedy for the payee consistent with the Interest Act, 1978 and the MSMED Act, 2006 for MSMEs.",
+      "commonKeywords": [
+        "late payment",
+        "interest on delayed payment",
+        "overdue",
+        "penal interest",
+        "per annum",
+        "compound interest",
+        "MSME interest",
+        "default interest"
+      ],
+      "examplePhrases": [
+        "Any amount remaining unpaid after the due date shall attract interest at the rate of ___% per annum.",
+        "In case of delay in payment, the Client shall pay penal interest at ___% per month on the outstanding amount.",
+        "For MSME vendors, interest on delayed payment shall be governed by the Micro, Small and Medium Enterprises Development Act, 2006.",
+        "Interest shall accrue from the date of invoice until the date of actual payment.",
+        "The right to charge late payment interest shall not prejudice any other remedy available to the Service Provider."
+      ],
+      "riskIfMissing": "Low",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement"
+      ]
+    },
+    {
+      "id": 17,
+      "clauseType": "Security Deposit",
+      "description": "Provides for a sum of money deposited by one party with the other as security for faithful performance of contractual obligations.",
+      "purpose": "Provides financial security to the receiving party against breach, damages, or non-performance and is common in rent and employment agreements.",
+      "commonKeywords": [
+        "security deposit",
+        "deposit amount",
+        "refundable deposit",
+        "interest-free deposit",
+        "adjusted against dues",
+        "return of deposit",
+        "forfeiture of deposit"
+      ],
+      "examplePhrases": [
+        "The Licensee shall pay a refundable, interest-free security deposit of INR ___ at the time of execution.",
+        "The security deposit shall be returned within ___ days of vacating the premises, after deducting outstanding dues.",
+        "The Licensor shall be entitled to forfeit the security deposit in case of breach by the Licensee.",
+        "The security deposit shall not carry any interest and shall not be adjusted against monthly rent/license fee.",
+        "The deposit shall be held by the Company as security for satisfactory performance of services."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Rent Agreement",
+        "Leave & License Agreement",
+        "Service Agreement"
+      ]
+    },
+    {
+      "id": 18,
+      "clauseType": "Property Description",
+      "description": "Provides a complete and legally accurate description of the immovable property forming the subject matter of the agreement.",
+      "purpose": "Precisely identifies the property to avoid disputes, enable registration, and satisfy requirements under the Transfer of Property Act, 1882 and Registration Act, 1908.",
+      "commonKeywords": [
+        "property description",
+        "schedule of property",
+        "survey number",
+        "plot number",
+        "CTS number",
+        "bounded by",
+        "admeasuring",
+        "built-up area",
+        "carpet area",
+        "situated at",
+        "more particularly described in Schedule"
+      ],
+      "examplePhrases": [
+        "The property is more particularly described in the Schedule hereunder written.",
+        "All that piece and parcel of land admeasuring ___ sq. ft., bearing survey/plot no. ___, situated at...",
+        "The premises on the ___ floor of the building known as ___, bounded on the North by ___, South by ___, East by ___, West by ___.",
+        "The property bears the CTS No. ___ in the municipal records of ___.",
+        "The flat/apartment bearing No. ___ in the residential complex known as ___."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Rent Agreement",
+        "Leave & License Agreement",
+        "Sale Deed"
+      ]
+    },
+    {
+      "id": 19,
+      "clauseType": "Rent",
+      "description": "Specifies the amount of rent or license fee, due date, mode of payment, and escalation provisions.",
+      "purpose": "Creates a clear financial obligation under the agreement and governs the primary consideration payable under the Transfer of Property Act, 1882.",
+      "commonKeywords": [
+        "monthly rent",
+        "license fee",
+        "rent amount",
+        "due date",
+        "escalation",
+        "rent revision",
+        "payable on or before",
+        "advance rent",
+        "rent-free period"
+      ],
+      "examplePhrases": [
+        "The monthly rent/license fee payable shall be INR ___ per month, payable on or before the ___ of each month.",
+        "The rent shall be subject to an annual escalation of ___% on the prevailing rent.",
+        "The Tenant shall pay rent by cheque/NEFT/RTGS drawn in favour of the Landlord.",
+        "No deduction shall be made from the rent on any account whatsoever.",
+        "The rent-free period, if any, shall be as specified in Schedule I."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Rent Agreement",
+        "Leave & License Agreement"
+      ]
+    },
+    {
+      "id": 20,
+      "clauseType": "Maintenance",
+      "description": "Allocates responsibilities for upkeep, repair, and maintenance of the property or assets between the parties.",
+      "purpose": "Prevents deterioration of property and clarifies financial liability for maintenance costs during the tenancy period.",
+      "commonKeywords": [
+        "maintenance",
+        "upkeep",
+        "repairs",
+        "minor repairs",
+        "major repairs",
+        "society maintenance",
+        "maintenance charges",
+        "structural repairs",
+        "at the cost of"
+      ],
+      "examplePhrases": [
+        "Day-to-day maintenance of the premises shall be the responsibility of the Tenant/Licensee.",
+        "Major structural repairs shall be carried out by the Owner/Licensor at their own cost.",
+        "Society maintenance charges shall be paid by the Tenant/Licensee along with the monthly rent.",
+        "The Tenant shall not carry out any structural modifications without prior written consent of the Owner.",
+        "The Licensee shall maintain the premises in good and tenantable repair throughout the license period."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Rent Agreement",
+        "Leave & License Agreement"
+      ]
+    },
+    {
+      "id": 21,
+      "clauseType": "Utilities",
+      "description": "Determines responsibility for payment of utility bills including electricity, water, gas, and broadband charges.",
+      "purpose": "Avoids disputes between landlord and tenant about utility costs and ensures uninterrupted services to the premises.",
+      "commonKeywords": [
+        "electricity charges",
+        "water charges",
+        "utility bills",
+        "gas connection",
+        "broadband",
+        "billed separately",
+        "at actuals",
+        "as per meter reading",
+        "payable by tenant"
+      ],
+      "examplePhrases": [
+        "All electricity charges as per the electricity meter shall be paid by the Tenant/Licensee.",
+        "Water charges shall be paid by the Tenant as per the municipal corporation bills.",
+        "All utility bills including electricity, water, and gas shall be the responsibility of the Licensee.",
+        "Electricity consumed shall be billed at the rate charged by the electricity distribution company.",
+        "Common area maintenance charges shall be shared equally among all tenants."
+      ],
+      "riskIfMissing": "Low",
+      "applicableDocuments": [
+        "Rent Agreement",
+        "Leave & License Agreement"
+      ]
+    },
+    {
+      "id": 22,
+      "clauseType": "Possession",
+      "description": "Records the date and manner of handover of physical possession of property from one party to another.",
+      "purpose": "Establishes a clear record of physical transfer of property, a legal requirement under the Transfer of Property Act, 1882 and Registration Act, 1908.",
+      "commonKeywords": [
+        "possession",
+        "handover",
+        "vacant possession",
+        "delivery of possession",
+        "date of possession",
+        "handed over",
+        "peaceful and vacant possession",
+        "as-is basis"
+      ],
+      "examplePhrases": [
+        "The Seller/Owner shall hand over vacant and peaceful possession of the Property to the Buyer/Tenant on or before ___.",
+        "The Buyer shall be entitled to possession of the property upon payment of full consideration.",
+        "The Licensor has handed over possession of the Licensed Premises on the Effective Date.",
+        "Possession shall be delivered in the same condition as on the date of this Agreement, fair wear and tear excepted.",
+        "The Seller confirms that the property is free from encumbrances and fit for immediate possession."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Rent Agreement",
+        "Leave & License Agreement",
+        "Sale Deed"
+      ]
+    },
+    {
+      "id": 23,
+      "clauseType": "Lock-in Period",
+      "description": "Specifies a minimum period during which neither party may terminate the agreement unilaterally.",
+      "purpose": "Provides commercial certainty and stability, ensuring the parties cannot exit the agreement prematurely without consequences.",
+      "commonKeywords": [
+        "lock-in period",
+        "lock-in",
+        "minimum tenure",
+        "not terminable during",
+        "early exit",
+        "lock-in penalty",
+        "non-termination period"
+      ],
+      "examplePhrases": [
+        "This Agreement shall have a lock-in period of ___ months from the Commencement Date.",
+        "During the lock-in period, neither party shall be entitled to terminate this Agreement.",
+        "In the event of early exit during the lock-in period, the Licensee shall pay rent/license fee for the balance lock-in period.",
+        "The lock-in period shall be ___  months, after which either party may terminate with ___ months' notice.",
+        "Termination prior to expiry of the lock-in period shall attract a penalty of INR ___."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Rent Agreement",
+        "Leave & License Agreement"
+      ]
+    },
+    {
+      "id": 24,
+      "clauseType": "Property Use Restrictions",
+      "description": "Restricts the permitted use of the property and prohibits subletting, assignment, or use for unauthorized purposes.",
+      "purpose": "Protects the landlord's interest, prevents illegal use, and ensures compliance with local municipal and zoning laws.",
+      "commonKeywords": [
+        "permitted use",
+        "residential purpose",
+        "commercial purpose",
+        "not to sublet",
+        "not to assign",
+        "prohibited activities",
+        "unauthorized use",
+        "illegal activities"
+      ],
+      "examplePhrases": [
+        "The Tenant shall use the premises solely for residential/commercial purposes.",
+        "The Licensee shall not sublet, assign, or part with possession of the premises without prior written consent.",
+        "No illegal, immoral, or nuisance-causing activities shall be carried out in the premises.",
+        "The property shall not be used for any purpose other than as stated herein.",
+        "The Tenant shall comply with all applicable laws, municipal regulations, and society by-laws."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Rent Agreement",
+        "Leave & License Agreement"
+      ]
+    },
+    {
+      "id": 25,
+      "clauseType": "Job Role / Designation",
+      "description": "Specifies the employee's designation, department, reporting structure, and primary responsibilities.",
+      "purpose": "Establishes the scope of employment duties and forms the basis of performance evaluation under Indian employment law.",
+      "commonKeywords": [
+        "designation",
+        "job title",
+        "role",
+        "department",
+        "reporting to",
+        "reporting manager",
+        "duties and responsibilities",
+        "job description",
+        "position"
+      ],
+      "examplePhrases": [
+        "The Employee is hereby appointed to the position of ___ in the ___ department.",
+        "The Employee shall report to the ___ and perform such duties as are assigned from time to time.",
+        "The duties and responsibilities of the Employee are set out in the Job Description annexed hereto.",
+        "The Company reserves the right to change the Employee's designation, role, or reporting structure.",
+        "The Employee shall devote their full time and attention to the discharge of their duties."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Employment Contract"
+      ]
+    },
+    {
+      "id": 26,
+      "clauseType": "Compensation",
+      "description": "Details the total compensation package including salary, allowances, bonuses, and benefits payable to the employee.",
+      "purpose": "Forms the core consideration of the employment contract and must comply with applicable minimum wage laws and the Payment of Wages Act, 1936.",
+      "commonKeywords": [
+        "salary",
+        "CTC",
+        "cost to company",
+        "gross salary",
+        "net salary",
+        "in-hand salary",
+        "allowances",
+        "HRA",
+        "PF",
+        "ESIC",
+        "bonus",
+        "variable pay",
+        "increment"
+      ],
+      "examplePhrases": [
+        "The Employee shall be entitled to a Cost to Company (CTC) of INR ___ per annum.",
+        "The salary shall be subject to applicable deductions including TDS, PF, and ESIC.",
+        "The Employee's compensation package is detailed in Annexure A.",
+        "Salary shall be credited to the Employee's bank account on or before the ___ of each month.",
+        "The Employee shall be eligible for a performance-based bonus at the discretion of the Management."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Employment Contract"
+      ]
+    },
+    {
+      "id": 27,
+      "clauseType": "Working Hours",
+      "description": "Specifies the standard working hours, weekly off, overtime policy, and remote work arrangements.",
+      "purpose": "Ensures compliance with the Factories Act, 1948, Shops & Establishment Acts of respective states, and applicable labour welfare laws.",
+      "commonKeywords": [
+        "working hours",
+        "office hours",
+        "shift",
+        "work from home",
+        "overtime",
+        "weekly off",
+        "flex time",
+        "regular hours",
+        "work schedule"
+      ],
+      "examplePhrases": [
+        "Standard working hours shall be ___ hours per day, ___ days per week.",
+        "The Employee may be required to work beyond regular hours as per business requirements.",
+        "Overtime, if applicable, shall be governed by the applicable Shops and Establishments Act.",
+        "The Employee shall be entitled to ___ weekly off days.",
+        "Remote/work-from-home arrangements shall be subject to the Company's WFH Policy."
+      ],
+      "riskIfMissing": "Low",
+      "applicableDocuments": [
+        "Employment Contract"
+      ]
+    },
+    {
+      "id": 28,
+      "clauseType": "Leave & Benefits",
+      "description": "Enumerates the leave entitlements, health benefits, insurance, and other perquisites available to the employee.",
+      "purpose": "Ensures compliance with the Factories Act, 1948, Maternity Benefit Act, 1961, and applicable state labour laws on leave entitlement.",
+      "commonKeywords": [
+        "annual leave",
+        "casual leave",
+        "sick leave",
+        "maternity leave",
+        "paternity leave",
+        "earned leave",
+        "carry forward",
+        "medical insurance",
+        "gratuity",
+        "PF",
+        "ESIC",
+        "benefits"
+      ],
+      "examplePhrases": [
+        "The Employee shall be entitled to ___ days of earned leave per year, in addition to public holidays.",
+        "Maternity/Paternity leave shall be governed by the Maternity Benefit Act, 1961.",
+        "The Company shall provide group medical insurance cover of INR ___ to the Employee.",
+        "Unused leave shall be encashable/carry-forwardable as per the Leave Policy.",
+        "Gratuity shall be payable as per the Payment of Gratuity Act, 1972."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Employment Contract"
+      ]
+    },
+    {
+      "id": 29,
+      "clauseType": "Probation",
+      "description": "Specifies the probationary period, performance review process, and conditions for confirmation or termination during probation.",
+      "purpose": "Allows assessment of employee suitability and provides flexibility for the employer to terminate without full notice obligations during probation.",
+      "commonKeywords": [
+        "probation",
+        "probationary period",
+        "confirmation",
+        "on probation",
+        "extended probation",
+        "performance review",
+        "confirmation letter"
+      ],
+      "examplePhrases": [
+        "The Employee shall be on probation for a period of ___ months from the date of joining.",
+        "Confirmation of employment shall be subject to satisfactory performance during the probationary period.",
+        "The Company reserves the right to extend the probation period by a further ___ months.",
+        "During probation, either party may terminate the employment by giving ___ days' notice.",
+        "A formal confirmation letter shall be issued upon successful completion of probation."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Employment Contract"
+      ]
+    },
+    {
+      "id": 30,
+      "clauseType": "Code of Conduct",
+      "description": "Sets out the behavioural standards, ethical obligations, and disciplinary framework applicable to the employee.",
+      "purpose": "Provides grounds for disciplinary action or termination and ensures compliance with workplace laws and company policies.",
+      "commonKeywords": [
+        "code of conduct",
+        "professional conduct",
+        "disciplinary action",
+        "misconduct",
+        "conflict of interest",
+        "anti-harassment",
+        "POSH",
+        "workplace ethics",
+        "company policies"
+      ],
+      "examplePhrases": [
+        "The Employee shall adhere to the Company's Code of Conduct and all applicable HR policies.",
+        "Any act of misconduct shall be grounds for disciplinary action including termination.",
+        "The Employee shall comply with the Prevention of Sexual Harassment (POSH) Policy of the Company.",
+        "Conflict of interest shall be disclosed promptly to the reporting manager.",
+        "The Employee shall not engage in any activity that brings disrepute to the Company."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Employment Contract"
+      ]
+    },
+    {
+      "id": 31,
+      "clauseType": "Confidentiality",
+      "description": "Imposes an obligation to keep certain information secret and not disclose it to unauthorized third parties, during and after the term of the agreement.",
+      "purpose": "Protects commercially sensitive information and trade secrets; enforceable under Section 27 of the Indian Contract Act, 1872 and common law principles.",
+      "commonKeywords": [
+        "confidential",
+        "confidential information",
+        "keep confidential",
+        "not to disclose",
+        "proprietary information",
+        "trade secret",
+        "strict confidence",
+        "on a need-to-know basis",
+        "confidentiality obligation"
+      ],
+      "examplePhrases": [
+        "Each party shall keep the other's Confidential Information in strict confidence.",
+        "The Receiving Party shall not disclose Confidential Information to any third party without prior written consent.",
+        "Confidential Information shall be disclosed only on a need-to-know basis to authorized personnel.",
+        "The confidentiality obligations shall survive the termination of this Agreement for a period of ___ years.",
+        "The Employee shall not, during or after employment, disclose any trade secrets or proprietary information."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "NDA",
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Employment Contract"
+      ]
+    },
+    {
+      "id": 32,
+      "clauseType": "Non-Disclosure",
+      "description": "A specific, often standalone obligation prohibiting disclosure of designated information to third parties, typically found in NDAs.",
+      "purpose": "Creates a legally enforceable duty of silence regarding protected information shared in a business relationship.",
+      "commonKeywords": [
+        "non-disclosure",
+        "NDA",
+        "shall not disclose",
+        "shall not reveal",
+        "prohibited from sharing",
+        "restricted information",
+        "not to be disclosed",
+        "disclosure restrictions"
+      ],
+      "examplePhrases": [
+        "The Recipient shall not, directly or indirectly, disclose any Confidential Information to any person.",
+        "The parties agree that all Confidential Information exchanged is subject to the non-disclosure obligations herein.",
+        "The Recipient agrees to sign a separate Non-Disclosure Agreement if required by the Disclosing Party.",
+        "No disclosure shall be made to any third party without prior written approval from the Disclosing Party.",
+        "The non-disclosure obligation under this clause shall remain in force for a period of ___ years from the date of disclosure."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "NDA",
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Employment Contract"
+      ]
+    },
+    {
+      "id": 33,
+      "clauseType": "Data Protection",
+      "description": "Governs the collection, processing, storage, and transfer of personal data in compliance with applicable data protection laws.",
+      "purpose": "Ensures compliance with the Digital Personal Data Protection Act, 2023 (India) and any other applicable data privacy regulations.",
+      "commonKeywords": [
+        "data protection",
+        "personal data",
+        "data processing",
+        "data controller",
+        "data processor",
+        "DPDPA",
+        "data breach",
+        "data retention",
+        "data principal",
+        "consent",
+        "data fiduciary"
+      ],
+      "examplePhrases": [
+        "Each party shall comply with the Digital Personal Data Protection Act, 2023 in processing personal data.",
+        "The Processor shall process personal data only on documented instructions from the Controller.",
+        "In the event of a data breach, the affected party shall notify the other within ___ hours.",
+        "Personal data shall be retained only for the period necessary for the purposes of processing.",
+        "The parties shall implement appropriate technical and organizational security measures to protect personal data."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "NDA",
+        "Service Agreement",
+        "Employment Contract"
+      ]
+    },
+    {
+      "id": 34,
+      "clauseType": "Privacy",
+      "description": "Sets out the rights of individuals with respect to their personal information and the obligations of the entity collecting it.",
+      "purpose": "Builds user trust, ensures transparency, and supports compliance with Indian data protection laws including DPDPA 2023.",
+      "commonKeywords": [
+        "privacy",
+        "privacy policy",
+        "right to privacy",
+        "user data",
+        "personal information",
+        "consent",
+        "opt-out",
+        "data subject rights",
+        "notice of collection"
+      ],
+      "examplePhrases": [
+        "The Company shall handle all personal information in accordance with its Privacy Policy.",
+        "The Employee/Client consents to the collection and processing of their personal data for employment/service purposes.",
+        "Personal information shall not be used for any purpose other than as stated in the Privacy Notice.",
+        "The right to access, correct, or erase personal data shall be as available under applicable law.",
+        "The Privacy Policy of the Company, as updated from time to time, is incorporated herein by reference."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "NDA",
+        "Service Agreement",
+        "Employment Contract"
+      ]
+    },
+    {
+      "id": 35,
+      "clauseType": "Intellectual Property Ownership",
+      "description": "Determines ownership of intellectual property rights including patents, trademarks, copyrights, and trade secrets arising from or used in the agreement.",
+      "purpose": "Prevents post-engagement disputes about IP ownership; critical under the Copyright Act, 1957 and Patents Act, 1970.",
+      "commonKeywords": [
+        "intellectual property",
+        "IP ownership",
+        "work product",
+        "copyright",
+        "patent",
+        "trademark",
+        "shall vest",
+        "assign",
+        "background IP",
+        "foreground IP",
+        "pre-existing IP"
+      ],
+      "examplePhrases": [
+        "All intellectual property created by the Service Provider in performance of the Services shall vest solely in the Client.",
+        "The Service Provider shall retain ownership of its pre-existing intellectual property (Background IP).",
+        "The Client is granted a non-exclusive, royalty-free license to use the Service Provider's Background IP.",
+        "The Employee hereby assigns to the Company all intellectual property created during the course of employment.",
+        "Any IP developed jointly shall be owned equally by both parties unless agreed otherwise in writing."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Employment Contract",
+        "Vendor Agreement"
+      ]
+    },
+    {
+      "id": 36,
+      "clauseType": "Copyright",
+      "description": "Addresses copyright ownership, licensing, and permitted use of creative works, software, and content produced under the agreement.",
+      "purpose": "Governs the rights of creators and commissioners under the Copyright Act, 1957, including moral rights and economic rights.",
+      "commonKeywords": [
+        "copyright",
+        "author",
+        "copyright owner",
+        "original work",
+        "copyright shall vest",
+        "moral rights",
+        "economic rights",
+        "reproduction",
+        "copyright assignment"
+      ],
+      "examplePhrases": [
+        "All copyright in the works created under this Agreement shall vest in the Client upon full payment.",
+        "The Service Provider hereby assigns all copyright in the deliverables to the Client.",
+        "The moral rights of the creator shall not be affected by this assignment.",
+        "The Client shall not reproduce or modify the work without the prior written consent of the author.",
+        "Copyright ownership shall be governed by the Copyright Act, 1957."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Employment Contract"
+      ]
+    },
+    {
+      "id": 37,
+      "clauseType": "License Rights",
+      "description": "Grants one party a defined right to use the other party's intellectual property under specified conditions.",
+      "purpose": "Enables lawful use of third-party IP without transferring ownership, governed by the Copyright Act, 1957 and Patents Act, 1970.",
+      "commonKeywords": [
+        "license",
+        "license grant",
+        "non-exclusive license",
+        "exclusive license",
+        "royalty-free",
+        "sub-licensable",
+        "permitted use",
+        "license period",
+        "revocable license"
+      ],
+      "examplePhrases": [
+        "The Client is granted a non-exclusive, non-transferable, royalty-free license to use the software.",
+        "This license shall be limited to the Territory of India for the duration of this Agreement.",
+        "Sub-licensing of the licensed rights shall not be permitted without prior written consent.",
+        "The license granted herein shall automatically terminate upon termination of this Agreement.",
+        "The Licensor reserves all rights not expressly granted under this license."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Employment Contract"
+      ]
+    },
+    {
+      "id": 38,
+      "clauseType": "Work Product Ownership",
+      "description": "Specifically addresses ownership of all deliverables, outputs, and creative works produced during the engagement.",
+      "purpose": "Creates a clean record of ownership transfer for commissioned works, essential in freelancer and consulting arrangements.",
+      "commonKeywords": [
+        "work product",
+        "work for hire",
+        "output",
+        "deliverable ownership",
+        "created works",
+        "developed under this agreement",
+        "belongs to",
+        "ownership of output"
+      ],
+      "examplePhrases": [
+        "All work product created under this Agreement shall be the exclusive property of the Client.",
+        "The Freelancer acknowledges that all deliverables are created as works made for hire.",
+        "To the extent any work product does not qualify as work for hire, the Freelancer assigns all rights therein to the Client.",
+        "The Client shall own all source code, designs, and documentation produced during the engagement.",
+        "No work product shall be used by the Freelancer for any other client without written consent."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Employment Contract"
+      ]
+    },
+    {
+      "id": 39,
+      "clauseType": "Liability",
+      "description": "Determines the circumstances under which each party can be held legally responsible for losses or damages caused to the other.",
+      "purpose": "Allocates risk between contracting parties and determines the extent of financial exposure in case of breach or negligence.",
+      "commonKeywords": [
+        "liable",
+        "liability",
+        "legal responsibility",
+        "shall be liable",
+        "not responsible",
+        "breach of contract",
+        "negligence",
+        "loss or damage",
+        "damages"
+      ],
+      "examplePhrases": [
+        "Neither party shall be liable for any indirect, consequential, or incidental losses.",
+        "The Service Provider shall be liable for direct losses arising from its gross negligence or wilful misconduct.",
+        "Liability shall be limited as set out in the Limitation of Liability clause below.",
+        "Each party shall be responsible for the acts and omissions of its personnel.",
+        "The Client shall not be liable for any loss suffered by the Service Provider due to market conditions."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement",
+        "Freelancer Agreement"
+      ]
+    },
+    {
+      "id": 40,
+      "clauseType": "Limitation of Liability",
+      "description": "Caps the maximum financial liability of a party under the agreement, typically to the fees paid or a specified sum.",
+      "purpose": "Protects parties from unlimited financial exposure and is a standard commercial risk management tool recognized by Indian courts.",
+      "commonKeywords": [
+        "limitation of liability",
+        "aggregate liability",
+        "cap on liability",
+        "shall not exceed",
+        "maximum liability",
+        "in no event shall",
+        "total fees paid",
+        "consequential damages excluded"
+      ],
+      "examplePhrases": [
+        "The aggregate liability of the Service Provider shall not exceed the total fees paid in the preceding ___ months.",
+        "In no event shall either party be liable for indirect, consequential, special, or punitive damages.",
+        "The limitation of liability shall apply regardless of the form of action, whether in contract, tort, or otherwise.",
+        "Nothing in this clause shall limit liability for death, personal injury, or fraud.",
+        "The Client's maximum liability for payment obligations shall be limited to the agreed contract value."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement"
+      ]
+    },
+    {
+      "id": 41,
+      "clauseType": "Indemnity",
+      "description": "Requires one party to compensate the other for specified losses, claims, or liabilities arising from its acts or omissions.",
+      "purpose": "Provides financial protection against third-party claims and is enforceable under Section 124-125 of the Indian Contract Act, 1872.",
+      "commonKeywords": [
+        "indemnify",
+        "indemnification",
+        "hold harmless",
+        "defend",
+        "third-party claim",
+        "losses and damages",
+        "costs and expenses",
+        "indemnifying party",
+        "indemnified party"
+      ],
+      "examplePhrases": [
+        "The Service Provider shall indemnify, defend, and hold harmless the Client from any third-party claims arising from its breach.",
+        "The indemnifying party shall bear all costs, expenses, and damages arising from the indemnified claim.",
+        "The Client shall indemnify the Service Provider against claims arising from use of materials provided by the Client.",
+        "The indemnity under this clause shall survive the termination of this Agreement.",
+        "The indemnified party shall promptly notify the indemnifying party of any claim for which indemnity is sought."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement",
+        "Sale Deed"
+      ]
+    },
+    {
+      "id": 42,
+      "clauseType": "Warranty",
+      "description": "Contains representations and assurances about the quality, fitness, or legal status of goods or services provided under the contract.",
+      "purpose": "Provides a contractual remedy in case goods or services do not meet the stipulated standard, enforceable under the Sale of Goods Act, 1930.",
+      "commonKeywords": [
+        "warranty",
+        "warrants",
+        "represents and warrants",
+        "fitness for purpose",
+        "merchantability",
+        "free from defects",
+        "warranty period",
+        "warranty claim",
+        "defect liability"
+      ],
+      "examplePhrases": [
+        "The Vendor warrants that all goods supplied shall be free from defects in material and workmanship.",
+        "The Service Provider warrants that the services shall be performed in a professional and workmanlike manner.",
+        "The warranty period shall be ___ months from the date of delivery.",
+        "Any defective goods or services notified within the warranty period shall be repaired or replaced at no cost.",
+        "The Seller warrants that they have clear and marketable title to the property."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Vendor Agreement",
+        "Sale Deed"
+      ]
+    },
+    {
+      "id": 43,
+      "clauseType": "Representations & Warranties",
+      "description": "Statements of fact and promises made by one or both parties to induce the other to enter into the agreement.",
+      "purpose": "Allocates risk of undisclosed issues and provides grounds for rescission or damages if representations prove false.",
+      "commonKeywords": [
+        "represents and warrants",
+        "representations",
+        "warranties",
+        "to the best of knowledge",
+        "no pending litigation",
+        "duly authorized",
+        "free from encumbrances",
+        "legal capacity"
+      ],
+      "examplePhrases": [
+        "Each party represents and warrants that it has the legal capacity and authority to enter into this Agreement.",
+        "The Seller represents that the property is free from all encumbrances, liens, and disputes.",
+        "The Service Provider warrants that the performance of its obligations does not infringe any third-party rights.",
+        "To the best of the Company's knowledge, there is no pending litigation that may affect the subject matter.",
+        "The representations and warranties herein shall survive the execution of this Agreement for a period of ___."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Sale Deed",
+        "Vendor Agreement",
+        "Service Agreement"
+      ]
+    },
+    {
+      "id": 44,
+      "clauseType": "Insurance",
+      "description": "Requires one or both parties to maintain specified types and levels of insurance coverage during the agreement period.",
+      "purpose": "Ensures financial security against claims, liabilities, and unforeseen events during the contract performance period.",
+      "commonKeywords": [
+        "insurance",
+        "professional indemnity",
+        "public liability",
+        "workers compensation",
+        "insurance coverage",
+        "policy",
+        "insured",
+        "certificate of insurance",
+        "premium"
+      ],
+      "examplePhrases": [
+        "The Service Provider shall maintain professional indemnity insurance of at least INR ___ throughout the Term.",
+        "Evidence of insurance coverage shall be provided to the Client upon request.",
+        "The Vendor shall ensure that all its personnel working on Client premises are covered under workmen's compensation insurance.",
+        "The insurance policy shall name the Client as an additional insured.",
+        "Lapse of insurance coverage shall constitute a material breach of this Agreement."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement"
+      ]
+    },
+    {
+      "id": 45,
+      "clauseType": "Termination",
+      "description": "Specifies the conditions, process, and consequences of ending the agreement, including termination for cause and for convenience.",
+      "purpose": "Provides a structured exit mechanism and governs the rights and liabilities of parties upon termination under Indian contract law.",
+      "commonKeywords": [
+        "termination",
+        "terminate",
+        "termination for cause",
+        "termination for convenience",
+        "right to terminate",
+        "material breach",
+        "upon notice",
+        "consequences of termination",
+        "post-termination obligations"
+      ],
+      "examplePhrases": [
+        "Either party may terminate this Agreement for convenience by giving ___ days' written notice.",
+        "The Company may terminate this Agreement immediately upon occurrence of a material breach.",
+        "In case of termination for cause, the non-defaulting party shall be entitled to claim damages.",
+        "Upon termination, all Confidential Information shall be returned or destroyed.",
+        "Termination shall not affect accrued rights and liabilities of either party."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "NDA",
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Vendor Agreement",
+        "Employment Contract",
+        "Rent Agreement",
+        "Leave & License Agreement"
+      ]
+    },
+    {
+      "id": 46,
+      "clauseType": "Notice",
+      "description": "Prescribes the form, manner, and address for serving legal notices between the parties under the agreement.",
+      "purpose": "Ensures effective communication of legal demands and triggers timelines; notice clauses are enforced strictly by Indian courts.",
+      "commonKeywords": [
+        "notice",
+        "written notice",
+        "notice period",
+        "deemed served",
+        "registered post",
+        "courier",
+        "email notice",
+        "notice address",
+        "notice of termination"
+      ],
+      "examplePhrases": [
+        "All notices under this Agreement shall be in writing and delivered by registered post, courier, or email.",
+        "Notice shall be deemed to have been received ___ days after posting or on the same day if sent by email with acknowledgment.",
+        "Notices shall be addressed to the contact details specified in Schedule I.",
+        "Either party may change its notice address by giving ___ days' written notice to the other.",
+        "Any change in the Employee's address must be promptly intimated in writing to the Company."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "NDA",
+        "Service Agreement",
+        "Freelancer Agreement",
+        "Employment Contract",
+        "Rent Agreement",
+        "Leave & License Agreement"
+      ]
+    },
+    {
+      "id": 47,
+      "clauseType": "Renewal",
+      "description": "Provides the terms and conditions for extending the agreement beyond its initial term.",
+      "purpose": "Preserves commercial continuity and provides a clear mechanism for parties to opt for extension without executing a fresh agreement.",
+      "commonKeywords": [
+        "renewal",
+        "auto-renewal",
+        "automatic renewal",
+        "renewal notice",
+        "renewed for a further term",
+        "option to renew",
+        "subject to mutual consent",
+        "rollover"
+      ],
+      "examplePhrases": [
+        "This Agreement shall be automatically renewed for successive terms of ___ year(s) unless terminated by either party.",
+        "Either party wishing to terminate must provide notice of non-renewal at least ___ days before expiry.",
+        "Renewal shall be on the same terms and conditions, subject to revision of fees by mutual consent.",
+        "The parties may exercise the option to renew by written agreement at least ___ days before the expiry date.",
+        "Upon renewal, all provisions of this Agreement shall continue to apply."
+      ],
+      "riskIfMissing": "Low",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Rent Agreement",
+        "Leave & License Agreement",
+        "NDA"
+      ]
+    },
+    {
+      "id": 48,
+      "clauseType": "Amendment",
+      "description": "Specifies the procedure for making changes or modifications to the agreement.",
+      "purpose": "Ensures that only authorized and documented changes are made to the contract, preventing informal and unenforceable modifications.",
+      "commonKeywords": [
+        "amendment",
+        "modification",
+        "variation",
+        "addendum",
+        "in writing",
+        "mutual consent",
+        "supplemental agreement",
+        "no oral modification"
+      ],
+      "examplePhrases": [
+        "No amendment or modification to this Agreement shall be valid unless made in writing and signed by authorized representatives of both parties.",
+        "Any supplemental agreement or addendum shall form part of this Agreement.",
+        "Oral modifications to this Agreement shall have no legal effect.",
+        "Amendments shall only be effective upon execution of a formal amendment agreement.",
+        "The parties may agree to amend the Schedules to this Agreement from time to time by mutual written consent."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement",
+        "Employment Contract",
+        "Rent Agreement"
+      ]
+    },
+    {
+      "id": 49,
+      "clauseType": "Assignment / Transfer",
+      "description": "Governs the right of a party to transfer its rights and obligations under the agreement to a third party.",
+      "purpose": "Prevents unauthorized transfer of contractual rights and obligations, which could alter the nature of the commercial relationship.",
+      "commonKeywords": [
+        "assignment",
+        "transfer",
+        "assign",
+        "novation",
+        "successor",
+        "without prior consent",
+        "permitted assigns",
+        "change of control"
+      ],
+      "examplePhrases": [
+        "Neither party shall assign or transfer its rights or obligations under this Agreement without prior written consent.",
+        "This Agreement shall be binding upon and inure to the benefit of the permitted assigns and successors of the parties.",
+        "Assignment to an affiliate or subsidiary shall be permitted upon written notice.",
+        "A change of control of either party shall be deemed an assignment requiring prior consent.",
+        "Any purported assignment in violation of this clause shall be null and void."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement",
+        "Employment Contract",
+        "NDA"
+      ]
+    },
+    {
+      "id": 50,
+      "clauseType": "Dispute Resolution",
+      "description": "Establishes the mechanism and process for resolving disputes between the parties, including pre-litigation steps such as negotiation and mediation.",
+      "purpose": "Provides a structured, cost-effective path to resolve conflicts and promotes amicable settlement before resorting to formal legal proceedings.",
+      "commonKeywords": [
+        "dispute resolution",
+        "disputes",
+        "amicable resolution",
+        "senior management",
+        "mediation",
+        "conciliation",
+        "escalation",
+        "prior to arbitration",
+        "good faith negotiation"
+      ],
+      "examplePhrases": [
+        "The parties shall attempt to resolve any dispute through good faith negotiations within ___ days.",
+        "If negotiations fail, the dispute shall be referred to senior management for resolution.",
+        "The parties may refer the dispute to mediation before the commencement of arbitration proceedings.",
+        "Any unresolved dispute shall be referred to arbitration in accordance with Clause ___ below.",
+        "The dispute resolution mechanism set out herein shall be a condition precedent to filing legal proceedings."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement",
+        "Sale Deed"
+      ]
+    },
+    {
+      "id": 51,
+      "clauseType": "Arbitration",
+      "description": "Provides for binding resolution of disputes by a private arbitral tribunal instead of courts, governed by the Arbitration and Conciliation Act, 1996.",
+      "purpose": "Offers a confidential, expert, and often faster alternative to court litigation, recognized under Indian law.",
+      "commonKeywords": [
+        "arbitration",
+        "arbitral tribunal",
+        "sole arbitrator",
+        "panel of arbitrators",
+        "ICADR",
+        "DIAC",
+        "Mumbai Centre for International Arbitration",
+        "seat of arbitration",
+        "arbitration award",
+        "Arbitration and Conciliation Act"
+      ],
+      "examplePhrases": [
+        "Any dispute shall be finally resolved by arbitration under the Arbitration and Conciliation Act, 1996.",
+        "The seat of arbitration shall be ___ and the language shall be English.",
+        "The arbitral tribunal shall consist of a sole arbitrator appointed by mutual consent.",
+        "The arbitral award shall be final and binding on the parties.",
+        "Arbitration shall be administered by the Mumbai Centre for International Arbitration (MCIA)."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement"
+      ]
+    },
+    {
+      "id": 52,
+      "clauseType": "Governing Law",
+      "description": "Specifies the legal system under which the agreement is interpreted, enforced, and any disputes decided.",
+      "purpose": "Provides legal certainty about applicable law, especially in cross-border transactions, and determines the legal framework for the agreement.",
+      "commonKeywords": [
+        "governing law",
+        "laws of India",
+        "applicable law",
+        "shall be governed by",
+        "construed in accordance with",
+        "Indian law",
+        "state law"
+      ],
+      "examplePhrases": [
+        "This Agreement shall be governed by and construed in accordance with the laws of India.",
+        "The applicable law shall be the laws of the State of Maharashtra.",
+        "Notwithstanding the governing law, mandatory provisions of local law shall apply.",
+        "This Agreement is subject to the laws of India and no other jurisdiction.",
+        "All matters arising under this Agreement shall be decided in accordance with Indian law."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "NDA",
+        "Service Agreement",
+        "Vendor Agreement",
+        "Sale Deed",
+        "Court Order / Judgment"
+      ]
+    },
+    {
+      "id": 53,
+      "clauseType": "Jurisdiction",
+      "description": "Identifies the specific court(s) that shall have authority to hear disputes arising from the agreement.",
+      "purpose": "Provides certainty about the forum for litigation and reduces risk of conflicting proceedings in multiple courts.",
+      "commonKeywords": [
+        "jurisdiction",
+        "courts of",
+        "exclusive jurisdiction",
+        "submit to jurisdiction",
+        "High Court",
+        "District Court",
+        "courts at",
+        "sole and exclusive jurisdiction"
+      ],
+      "examplePhrases": [
+        "The courts at ___ shall have exclusive jurisdiction over all disputes arising under this Agreement.",
+        "The parties submit to the exclusive jurisdiction of the courts of ___.",
+        "Subject to the arbitration clause, the courts at Mumbai shall have jurisdiction.",
+        "Both parties consent to the non-exclusive jurisdiction of the courts at ___.",
+        "In case of any legal proceedings, the jurisdiction of the courts of ___ is agreed upon."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "NDA",
+        "Service Agreement",
+        "Vendor Agreement"
+      ]
+    },
+    {
+      "id": 54,
+      "clauseType": "Force Majeure",
+      "description": "Excuses a party's non-performance or delayed performance due to extraordinary events beyond its reasonable control.",
+      "purpose": "Allocates risk of supervening impossibility; relevant post-COVID-19 decisions of Indian courts have further shaped this doctrine.",
+      "commonKeywords": [
+        "force majeure",
+        "act of God",
+        "pandemic",
+        "natural disaster",
+        "earthquake",
+        "flood",
+        "war",
+        "government action",
+        "beyond reasonable control",
+        "unforeseeable event",
+        "frustration of contract"
+      ],
+      "examplePhrases": [
+        "Neither party shall be liable for failure to perform due to Force Majeure events beyond its reasonable control.",
+        "Force Majeure events include, without limitation, acts of God, pandemic, war, civil unrest, or government action.",
+        "The affected party shall notify the other within ___ days of the occurrence of a Force Majeure event.",
+        "If the Force Majeure event continues for more than ___ days, either party may terminate the Agreement.",
+        "Financial hardship or economic downturn shall not constitute a Force Majeure event."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement",
+        "Rent Agreement"
+      ]
+    },
+    {
+      "id": 55,
+      "clauseType": "Severability",
+      "description": "Provides that if any provision of the agreement is found invalid or unenforceable, the rest of the agreement remains in force.",
+      "purpose": "Protects the integrity of the agreement as a whole from invalidation due to one defective clause.",
+      "commonKeywords": [
+        "severability",
+        "invalid",
+        "unenforceable",
+        "void",
+        "remaining provisions",
+        "shall not affect",
+        "shall continue in full force",
+        "blue-pencil"
+      ],
+      "examplePhrases": [
+        "If any provision of this Agreement is held to be invalid or unenforceable, the remaining provisions shall continue in full force.",
+        "The invalid provision shall be modified to the minimum extent necessary to make it enforceable.",
+        "Severability shall apply unless the invalid clause is fundamental to the commercial intent of the Agreement.",
+        "No invalidity of one clause shall affect the validity of the Agreement as a whole.",
+        "The parties shall negotiate in good faith to replace any invalid provision with a valid one of similar commercial effect."
+      ],
+      "riskIfMissing": "Low",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement",
+        "NDA",
+        "Employment Contract"
+      ]
+    },
+    {
+      "id": 56,
+      "clauseType": "Entire Agreement",
+      "description": "States that the agreement constitutes the complete and exclusive understanding between the parties, superseding all prior negotiations.",
+      "purpose": "Prevents parties from relying on representations made outside the written agreement, providing certainty and finality.",
+      "commonKeywords": [
+        "entire agreement",
+        "complete agreement",
+        "supersedes",
+        "prior understandings",
+        "no prior representations",
+        "integrated agreement",
+        "merger clause"
+      ],
+      "examplePhrases": [
+        "This Agreement constitutes the entire agreement between the parties with respect to the subject matter hereof.",
+        "This Agreement supersedes all prior negotiations, representations, warranties, and agreements.",
+        "No representation or warranty not expressly contained herein shall be binding on either party.",
+        "This Agreement, together with its Schedules and Annexures, constitutes the complete understanding of the parties.",
+        "Any prior correspondence or oral agreements are superseded by and merged into this Agreement."
+      ],
+      "riskIfMissing": "Low",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement",
+        "NDA",
+        "Employment Contract"
+      ]
+    },
+    {
+      "id": 57,
+      "clauseType": "Waiver",
+      "description": "Provides that a failure to enforce a right or remedy under the agreement does not constitute a permanent waiver of that right.",
+      "purpose": "Protects a party from inadvertently losing rights by virtue of not enforcing them on one occasion.",
+      "commonKeywords": [
+        "waiver",
+        "no waiver",
+        "failure to enforce",
+        "shall not constitute",
+        "deemed waiver",
+        "waiver of rights",
+        "course of conduct"
+      ],
+      "examplePhrases": [
+        "Failure by either party to enforce any provision of this Agreement shall not constitute a waiver of that provision.",
+        "A waiver of any right shall only be effective if made in writing.",
+        "No waiver of any breach shall be construed as a waiver of subsequent breaches.",
+        "No course of conduct or prior dealing shall be deemed a waiver of any rights under this Agreement.",
+        "Any waiver given hereunder shall be specific and shall not apply to future instances."
+      ],
+      "riskIfMissing": "Low",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement",
+        "NDA",
+        "Employment Contract"
+      ]
+    },
+    {
+      "id": 58,
+      "clauseType": "Survival",
+      "description": "Specifies which clauses of the agreement remain in force even after the expiry or termination of the agreement.",
+      "purpose": "Preserves long-term obligations such as confidentiality, indemnity, and IP ownership that extend beyond the contract's life.",
+      "commonKeywords": [
+        "survival",
+        "shall survive",
+        "survive termination",
+        "survive expiry",
+        "post-termination",
+        "continuing obligations",
+        "surviving clauses"
+      ],
+      "examplePhrases": [
+        "The following clauses shall survive the termination or expiry of this Agreement: Confidentiality, IP Ownership, Indemnity, and Dispute Resolution.",
+        "Obligations of confidentiality shall survive for a period of ___ years after termination.",
+        "Survival of provisions shall not limit the rights of either party arising prior to termination.",
+        "Accrued obligations shall survive the expiry or termination of this Agreement.",
+        "The parties agree that post-termination obligations shall remain binding on each party."
+      ],
+      "riskIfMissing": "Medium",
+      "applicableDocuments": [
+        "Service Agreement",
+        "Vendor Agreement",
+        "NDA",
+        "Employment Contract"
+      ]
+    },
+    {
+      "id": 59,
+      "clauseType": "Applicant Details",
+      "description": "Captures the full personal, professional, and contact details of the person filing a complaint, application, or appeal.",
+      "purpose": "Enables the authority or court to identify, contact, and verify the credentials of the applicant as required under various procedural laws.",
+      "commonKeywords": [
+        "applicant",
+        "complainant",
+        "name of applicant",
+        "address",
+        "contact number",
+        "email",
+        "age",
+        "occupation",
+        "PAN",
+        "Aadhaar",
+        "details of applicant"
+      ],
+      "examplePhrases": [
+        "Name of Applicant/Complainant: ___, Age: ___, Residing at: ___",
+        "The Applicant is a consumer within the meaning of Section 2(7) of the Consumer Protection Act, 2019.",
+        "The Petitioner is a citizen of India residing at the above address and is competent to file this application.",
+        "Mobile No.: ___, Email: ___, Occupation: ___",
+        "The Complainant is an aggrieved person within the meaning of the applicable statute."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Consumer Complaint",
+        "E-Commerce Complaint",
+        "RTI Application",
+        "RTI First Appeal",
+        "Public Grievance",
+        "Affidavit"
+      ]
+    },
+    {
+      "id": 60,
+      "clauseType": "Respondent Details",
+      "description": "Identifies the opposing party, opposite party, or entity against whom the complaint, application, or legal proceedings are directed.",
+      "purpose": "Enables service of process, ensures the correct party is impleaded, and satisfies jurisdictional requirements.",
+      "commonKeywords": [
+        "respondent",
+        "opposite party",
+        "defendant",
+        "noticee",
+        "service provider",
+        "registered address",
+        "company name",
+        "GSTIN"
+      ],
+      "examplePhrases": [
+        "Opposite Party / Respondent: ___ Pvt Ltd, having its registered office at ___",
+        "The Respondent is engaged in the business of providing ___ services to consumers across India.",
+        "The Respondent's customer care number is ___ and email is ___",
+        "Respondent No. 1 is the seller and Respondent No. 2 is the platform/marketplace.",
+        "The Opposite Party is a 'service provider' within the meaning of the Consumer Protection Act, 2019."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Consumer Complaint",
+        "E-Commerce Complaint",
+        "RTI First Appeal"
+      ]
+    },
+    {
+      "id": 61,
+      "clauseType": "Facts of the Case",
+      "description": "Provides a chronological and factual narrative of the events leading to the legal dispute or application.",
+      "purpose": "Forms the evidentiary foundation of the complaint and enables the adjudicating body to understand the background before considering relief.",
+      "commonKeywords": [
+        "facts",
+        "background",
+        "brief facts",
+        "statement of facts",
+        "chronology",
+        "on or about",
+        "the complainant submits",
+        "narrative of events",
+        "transaction details"
+      ],
+      "examplePhrases": [
+        "The Complainant submits that on or about ___, they purchased ___ from the Opposite Party.",
+        "The following are the brief facts of the case which are relevant for adjudication.",
+        "The Complainant paid a total amount of INR ___ vide Order No. ___.",
+        "Despite repeated follow-ups, the Opposite Party failed to deliver/resolve the issue.",
+        "The Complainant attaches documentary evidence in support of the above facts as Annexure A to C."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Consumer Complaint",
+        "E-Commerce Complaint",
+        "RTI First Appeal",
+        "Public Grievance",
+        "Court Order / Judgment"
+      ]
+    },
+    {
+      "id": 62,
+      "clauseType": "Grounds / Cause of Action",
+      "description": "Sets out the legal basis, specific violations, and reasons that entitle the applicant to seek relief.",
+      "purpose": "Articulates the legal theory of the complaint and maps facts to specific statutory provisions to establish a valid legal claim.",
+      "commonKeywords": [
+        "grounds",
+        "cause of action",
+        "legal grounds",
+        "violation of",
+        "breach of",
+        "unfair trade practice",
+        "deficiency in service",
+        "grounds of appeal",
+        "statutory violation"
+      ],
+      "examplePhrases": [
+        "The Complainant has a cause of action against the Opposite Party for deficiency in service under Section 2(11) of the Consumer Protection Act, 2019.",
+        "The following are the grounds on which this complaint/appeal is preferred:",
+        "The Opposite Party has indulged in unfair trade practices as defined under Section 2(47) of the Act.",
+        "The Respondent violated the provisions of the Information Technology (Intermediary Guidelines) Rules.",
+        "The cause of action arose on ___ when the Opposite Party failed to ___."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Consumer Complaint",
+        "E-Commerce Complaint",
+        "RTI First Appeal",
+        "Legal Notice",
+        "Court Order / Judgment"
+      ]
+    },
+    {
+      "id": 63,
+      "clauseType": "Relief Sought",
+      "description": "Specifies the exact remedy, compensation, direction, or order requested from the court, tribunal, or authority.",
+      "purpose": "Defines the scope of the adjudicating body's decision and ensures the applicant receives appropriate and complete relief.",
+      "commonKeywords": [
+        "relief sought",
+        "prayer",
+        "compensation",
+        "refund",
+        "replacement",
+        "directions",
+        "interim relief",
+        "costs",
+        "damages",
+        "award"
+      ],
+      "examplePhrases": [
+        "In view of the above, the Complainant respectfully prays for the following reliefs:",
+        "Direct the Opposite Party to refund INR ___ along with interest at ___% per annum.",
+        "Award compensation of INR ___ for mental agony and harassment caused to the Complainant.",
+        "Direct the Respondent to provide the information sought within ___ days.",
+        "Pass such other and further orders as this Hon'ble Forum/Commission/Court may deem fit and proper."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Consumer Complaint",
+        "E-Commerce Complaint",
+        "RTI First Appeal",
+        "Public Grievance",
+        "Legal Notice"
+      ]
+    },
+    {
+      "id": 64,
+      "clauseType": "Declaration",
+      "description": "A formal statement by the deponent or applicant affirming the truth of the contents of the document.",
+      "purpose": "Provides a solemn undertaking that the contents are true and correct, creating personal accountability for false statements.",
+      "commonKeywords": [
+        "declaration",
+        "I declare",
+        "do hereby declare",
+        "solemnly declare",
+        "affirm",
+        "to the best of my knowledge",
+        "true and correct",
+        "nothing concealed"
+      ],
+      "examplePhrases": [
+        "I, the undersigned, do hereby solemnly declare that the contents of this affidavit/application are true and correct.",
+        "I declare that I have not suppressed any material fact and the information furnished is complete.",
+        "I am competent to make this declaration and sign this document.",
+        "The information requested is not related to any matter which is exempted from disclosure.",
+        "I undertake to provide additional information if called upon to do so."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "RTI Application",
+        "Affidavit"
+      ]
+    },
+    {
+      "id": 65,
+      "clauseType": "Verification",
+      "description": "A formal statement verifying that the contents of the document are true to the knowledge and belief of the signatory.",
+      "purpose": "Provides evidentiary validity and personal accountability for the contents of affidavits and legal documents under the Code of Civil Procedure, 1908.",
+      "commonKeywords": [
+        "verification",
+        "verified at",
+        "I verify",
+        "solemnly affirm",
+        "true to my knowledge",
+        "true to my belief",
+        "nothing is false",
+        "date and place of verification"
+      ],
+      "examplePhrases": [
+        "Verified at ___ on this ___ day of ___, 20___ that the contents of the above complaint/affidavit are true to my knowledge.",
+        "I solemnly affirm that the statements made in paras ___ to ___ are true to my knowledge.",
+        "The last para is a submission before this Hon'ble Court.",
+        "Nothing material has been concealed and the statements are based on personal knowledge.",
+        "Deponent/Complainant: [Signature] Name: ___ Date: ___"
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Consumer Complaint",
+        "E-Commerce Complaint",
+        "RTI First Appeal",
+        "Affidavit"
+      ]
+    },
+    {
+      "id": 66,
+      "clauseType": "Evidence / Annexures",
+      "description": "References the documentary evidence, exhibits, and supporting materials attached to the legal document.",
+      "purpose": "Substantiates the factual claims made in the complaint or affidavit and enables the adjudicating body to verify the record.",
+      "commonKeywords": [
+        "annexure",
+        "exhibit",
+        "evidence",
+        "attached hereto",
+        "annexed as",
+        "supporting documents",
+        "documentary proof",
+        "list of documents",
+        "true copy"
+      ],
+      "examplePhrases": [
+        "A true copy of the purchase invoice is annexed hereto as Annexure A.",
+        "The complainant relies upon the following documents: [list].",
+        "Email correspondence with the Opposite Party is marked as Exhibit B.",
+        "The screenshots/screenshots of the defective product are attached as Annexures C to E.",
+        "All annexures are true and correct copies of the original documents."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Consumer Complaint",
+        "E-Commerce Complaint",
+        "Court Order / Judgment"
+      ]
+    },
+    {
+      "id": 67,
+      "clauseType": "Findings",
+      "description": "Records the factual and legal conclusions arrived at by the court, tribunal, or adjudicating authority after consideration of evidence and arguments.",
+      "purpose": "Forms the legal rationale for the final order and can be appealed or cited as precedent in subsequent proceedings.",
+      "commonKeywords": [
+        "findings",
+        "the court/forum finds",
+        "it is held",
+        "on consideration",
+        "after hearing",
+        "we find",
+        "we are satisfied",
+        "the evidence shows",
+        "proved"
+      ],
+      "examplePhrases": [
+        "This Forum/Commission, after considering the evidence on record, finds as follows:",
+        "The Opposite Party has failed to rebut the allegations made by the Complainant.",
+        "The documentary evidence conclusively establishes that there was a deficiency in service.",
+        "We find that the Complainant has established a prima facie case of unfair trade practice.",
+        "It is held that the Respondent is liable to compensate the Complainant."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Court Order / Judgment"
+      ]
+    },
+    {
+      "id": 68,
+      "clauseType": "Court Directions / Orders",
+      "description": "Contains the specific directions, orders, injunctions, or reliefs granted by the court, tribunal, or authority.",
+      "purpose": "Creates legally binding obligations on the parties and forms the operative part of the judgment or order.",
+      "commonKeywords": [
+        "directed",
+        "ordered",
+        "directed to pay",
+        "compliance within",
+        "the order shall take effect",
+        "stay order",
+        "injunction",
+        "awarded",
+        "dismissed",
+        "allowed"
+      ],
+      "examplePhrases": [
+        "The Opposite Party is directed to refund INR ___ to the Complainant within ___ days.",
+        "The complaint is allowed/dismissed for the reasons stated above.",
+        "The Respondent is restrained from ___ until further orders.",
+        "The Respondent is directed to comply with this order within ___ days failing which ___.",
+        "This order shall be enforceable as a decree of the court."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "Court Order / Judgment"
+      ]
+    },
+    {
+      "id": 69,
+      "clauseType": "Authority Details",
+      "description": "Identifies the government authority, public information officer, or first appellate authority to whom the RTI application or public grievance is addressed.",
+      "purpose": "Ensures proper routing of applications to the competent authority as required under the RTI Act, 2005 and applicable grievance redressal frameworks.",
+      "commonKeywords": [
+        "public information officer",
+        "PIO",
+        "first appellate authority",
+        "authority details",
+        "addressed to",
+        "public authority",
+        "ministry",
+        "department",
+        "nodal officer",
+        "grievance officer"
+      ],
+      "examplePhrases": [
+        "To: The Public Information Officer (PIO), [Department/Ministry/Authority], Government of India/State.",
+        "The application is addressed to the PIO under Section 6(1) of the Right to Information Act, 2005.",
+        "The First Appellate Authority is the ___ of the ___ Department.",
+        "This grievance is addressed to the Nodal Grievance Officer of ___.",
+        "Authority: District Collector, ___; Designation: Public Information Officer"
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "RTI Application",
+        "RTI First Appeal",
+        "Public Grievance"
+      ]
+    },
+    {
+      "id": 70,
+      "clauseType": "Information Requested",
+      "description": "Specifically enumerates the information, documents, records, or data sought from the public authority under the RTI Act.",
+      "purpose": "Enables the public authority to identify and provide the exact information sought, as required under Section 6 of the RTI Act, 2005.",
+      "commonKeywords": [
+        "information sought",
+        "information requested",
+        "please provide",
+        "certified copy",
+        "inspection of records",
+        "details of",
+        "status of",
+        "number of",
+        "RTI",
+        "Right to Information"
+      ],
+      "examplePhrases": [
+        "The Applicant seeks the following information under the Right to Information Act, 2005:",
+        "Please provide certified copies of all records/files relating to ___.",
+        "The Applicant seeks information regarding the status of application/complaint No. ___ dated ___.",
+        "Details of funds allocated and utilized under ___ scheme for the financial year ___.",
+        "Number of complaints received and disposed of by the authority during the period ___."
+      ],
+      "riskIfMissing": "High",
+      "applicableDocuments": [
+        "RTI Application"
+      ]
+    }
+  ]
+}

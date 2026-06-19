@@ -1,12 +1,61 @@
 import { NextRequest, NextResponse } from "next/server";
 import { adminDb } from "@/lib/firebase-admin";
-import { syncNewsWithRss } from "@/lib/sync";
+import { syncNewsWithRss, CATEGORY_MAP, parseRssXml } from "@/lib/sync";
 
 export async function GET(req: NextRequest) {
   try {
     const { searchParams } = new URL(req.url);
     const category = searchParams.get("category") || "all";
     const timeRange = searchParams.get("timeRange") || "all";
+
+    const useLocalDb = process.env.USE_LOCAL_DB === "true";
+    if (useLocalDb) {
+      // In local mode, we pull the RSS feed directly in memory to bypass Firestore writes completely
+      let articles: any[] = [];
+      const categoriesToSync = category === "all" ? Object.keys(CATEGORY_MAP) : [category];
+      
+      for (const catId of categoriesToSync) {
+        const { query } = CATEGORY_MAP[catId];
+        const encodedQuery = encodeURIComponent(query);
+        const googleRssUrl = `https://news.google.com/rss/search?q=${encodedQuery}&hl=en-IN&gl=IN&ceid=IN:en`;
+        try {
+          const response = await fetch(googleRssUrl);
+          if (response.ok) {
+            const xmlText = await response.text();
+            const items = parseRssXml(xmlText, catId);
+            articles.push(...items.slice(0, 15)); // Take top 15 items per category
+          }
+        } catch (err) {
+          console.error(`Error fetching RSS feed in local mode for ${catId}:`, err);
+        }
+      }
+      
+      // Sort in-memory by date descending
+      articles.sort((a, b) => new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime());
+      
+      // Filter by timeRange
+      let filteredNews = articles;
+      if (timeRange !== "all") {
+        const now = Date.now();
+        let limitMs = 0;
+        if (timeRange === "24h") limitMs = 24 * 3600000;
+        else if (timeRange === "week") limitMs = 7 * 24 * 3600000;
+        else if (timeRange === "month") limitMs = 30 * 24 * 3600000;
+
+        if (limitMs > 0) {
+          filteredNews = filteredNews.filter(
+            (n) => now - new Date(n.publishedAt).getTime() <= limitMs
+          );
+        }
+      }
+      return NextResponse.json({
+        success: true,
+        news: filteredNews.slice(0, 20).map((item) => ({
+          id: item.guid,
+          ...item,
+        })),
+      });
+    }
 
     // 1. Lazy Sync check: check if we need to pull fresh articles
     let syncNeeded = false;
@@ -62,7 +111,7 @@ export async function GET(req: NextRequest) {
       .get();
 
     const allArticles: any[] = [];
-    newsSnap.forEach((doc) => {
+    newsSnap.forEach((doc: any) => {
       allArticles.push({ id: doc.id, ...doc.data() });
     });
 

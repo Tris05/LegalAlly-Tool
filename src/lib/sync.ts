@@ -64,7 +64,7 @@ function cleanXmlString(str: string): string {
     .trim();
 }
 
-function parseRssXml(xmlText: string, category: string): any[] {
+export function parseRssXml(xmlText: string, category: string): any[] {
   const items: any[] = [];
   const itemSplits = xmlText.split("<item>");
 
@@ -119,7 +119,7 @@ async function cleanupOldArticles(daysToKeep: number = 30) {
 
     console.log(`Cleaning up ${expiredSnap.size} expired legal news articles older than ${daysToKeep} days...`);
     const batch = adminDb.batch();
-    expiredSnap.docs.forEach((doc) => {
+    expiredSnap.docs.forEach((doc: any) => {
       batch.delete(doc.ref);
     });
     await batch.commit();

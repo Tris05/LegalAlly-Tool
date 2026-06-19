@@ -33,15 +33,36 @@ export default function LegalChatbot() {
   ]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
+  const [suggestions, setSuggestions] = useState<string[]>(CONVERSATION_SUGGESTIONS);
   const chatEndRef = useRef<HTMLDivElement>(null);
 
   const scrollToBottom = () => {
     chatEndRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
+  const fetchCachedQuestions = async () => {
+    try {
+      const res = await fetch("/api/chat");
+      if (res.ok) {
+        const data = await res.json();
+        if (data.success && data.questions && data.questions.length > 0) {
+          // Prepend cached questions to suggestions and ensure uniqueness
+          const combined = Array.from(new Set([...data.questions, ...CONVERSATION_SUGGESTIONS]));
+          setSuggestions(combined.slice(0, 8)); // Display up to 8 items
+        }
+      }
+    } catch (e) {
+      console.error("Failed to load cached questions:", e);
+    }
+  };
+
   useEffect(() => {
     scrollToBottom();
   }, [messages, loading]);
+
+  useEffect(() => {
+    fetchCachedQuestions();
+  }, []);
 
   const handleSend = async (messageText: string) => {
     if (!messageText.trim()) return;
@@ -70,6 +91,9 @@ export default function LegalChatbot() {
       }
 
       setMessages((prev) => [...prev, { role: "assistant", content: data.reply }]);
+      
+      // Update cached suggestions after a successful response
+      fetchCachedQuestions();
     } catch (err) {
       console.error(err);
       setMessages((prev) => [
@@ -107,7 +131,7 @@ export default function LegalChatbot() {
             Click any prompt below to quickly query LegalAlly about common Indian legal guidelines.
           </p>
           <div className="space-y-3 pt-2">
-            {CONVERSATION_SUGGESTIONS.map((suggestion, i) => (
+            {suggestions.map((suggestion, i) => (
               <button
                 key={i}
                 onClick={() => handleSend(suggestion)}

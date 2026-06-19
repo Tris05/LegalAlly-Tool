@@ -168,35 +168,57 @@ export default function LegalDocumentDraftingAssistant() {
   const [validationErrors, setValidationErrors] = useState<{ [key: string]: boolean }>({});
   const [signatureWarningShown, setSignatureWarningShown] = useState(false);
 
-  // Fetch templates from database (using seed=true to ensure the newly elaborate templates are populated)
-  useEffect(() => {
-    async function fetchTemplates() {
-      try {
-        setLoading(true);
-        const res = await fetch("/api/templates?seed=true");
-        if (!res.ok) {
-          throw new Error("Failed to fetch templates from database");
-        }
-        const data = await res.json();
-        if (data.success && data.templates) {
-          // Sort templates alphabetically
-          const sorted = data.templates.sort((a: any, b: any) => a.title.localeCompare(b.title));
-          setTemplates(sorted);
-          if (sorted.length > 0) {
+  const [seeding, setSeeding] = useState(false);
+
+  const fetchTemplates = async (forceSeed = false) => {
+    setLoading(true);
+    try {
+      const url = `/api/templates${forceSeed ? "?seed=true" : ""}`;
+      const res = await fetch(url);
+      if (!res.ok) {
+        throw new Error("Failed to fetch templates from database");
+      }
+      const data = await res.json();
+      if (data.success && data.templates) {
+        const sorted = data.templates.sort((a: any, b: any) => a.title.localeCompare(b.title));
+        setTemplates(sorted);
+        if (sorted.length > 0) {
+          if (!selectedTemplate || !sorted.find((t: any) => t.id === selectedTemplate.id)) {
             setSelectedTemplate(sorted[0]);
             initializeDefaults(sorted[0]);
           }
-        } else {
-          throw new Error(data.error || "Failed to retrieve templates");
         }
-      } catch (err: any) {
-        console.error(err);
-        setError(err.message || "An unexpected error occurred");
-      } finally {
-        setLoading(false);
+      } else {
+        throw new Error(data.error || "Failed to retrieve templates");
       }
+    } catch (err: any) {
+      console.error(err);
+      setError(err.message || "An unexpected error occurred");
+    } finally {
+      setLoading(false);
     }
+  };
 
+  const handleForceSeed = async () => {
+    setSeeding(true);
+    setError(null);
+    try {
+      const res = await fetch("/api/templates", { method: "POST" });
+      if (res.ok) {
+        await fetchTemplates();
+      } else {
+        const data = await res.json();
+        throw new Error(data.error || "Seeding failed");
+      }
+    } catch (err: any) {
+      console.error("Manual seed trigger failed:", err);
+      setError(err.message || "Manual seed trigger failed.");
+    } finally {
+      setSeeding(false);
+    }
+  };
+
+  useEffect(() => {
     fetchTemplates();
   }, []);
 
@@ -758,13 +780,23 @@ export default function LegalDocumentDraftingAssistant() {
 
       {/* Main Container */}
       <div className="space-y-6">
-        <div className="border-b border-border-color pb-6 no-print">
-          <h1 className="text-3xl font-playfair font-bold text-gold-gradient">
-            Legal Document Drafting Assistant
-          </h1>
-          <p className="text-text-muted text-sm mt-1 font-light">
-            Draft precise, Indian law-compliant court petitions, consumer notices, agreements, and affidavits. Follow the wizard, sign digitally, and export print-ready A4 PDFs.
-          </p>
+        <div className="border-b border-border-color pb-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4 no-print">
+          <div>
+            <h1 className="text-3xl font-playfair font-bold text-gold-gradient">
+              Legal Document Drafting Assistant
+            </h1>
+            <p className="text-text-muted text-sm mt-1 font-light">
+              Draft precise, Indian law-compliant court petitions, consumer notices, agreements, and affidavits. Follow the wizard, sign digitally, and export print-ready A4 PDFs.
+            </p>
+          </div>
+          <button
+            onClick={handleForceSeed}
+            disabled={seeding || loading}
+            className="self-start md:self-auto px-4 py-2.5 border border-border-color hover:bg-card-bg/40 text-text-muted hover:text-foreground rounded-lg text-xs font-semibold flex items-center gap-2 transition active:scale-[0.98] disabled:opacity-50"
+          >
+            <RefreshCw className={`w-3.5 h-3.5 ${seeding ? "animate-spin" : ""}`} />
+            Reset & Seed Database
+          </button>
         </div>
 
         {error && (
@@ -779,10 +811,10 @@ export default function LegalDocumentDraftingAssistant() {
           </div>
         )}
 
-        {loading ? (
-          <div className="flex flex-col items-center justify-center py-20 space-y-4 no-print">
-            <RefreshCw className="w-8 h-8 text-accent-gold animate-spin" />
-            <p className="text-text-muted text-sm font-light">Loading drafting templates from database...</p>
+        {loading && templates.length === 0 ? (
+          <div className="glass-card p-12 rounded-xl text-center space-y-4 flex flex-col items-center justify-center min-h-[400px] animate-pulse-gold no-print">
+            <RefreshCw className="w-10 h-10 text-accent-gold animate-spin" />
+            <p className="text-sm text-text-muted font-light">Loading drafting templates...</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">

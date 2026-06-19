@@ -1,77 +1,167 @@
 import { NextRequest, NextResponse } from "next/server";
-import { GoogleGenerativeAI } from "@google/generative-ai";
+import { getActs, getSections, getSection, getSectionsCompare, enrichSectionOnDemand } from "@/lib/db";
 
-const genAI = new GoogleGenerativeAI(process.env.GEMINI_API_KEY || "mock-api-key");
+export async function GET(req: NextRequest) {
+  try {
+    const { searchParams } = new URL(req.url);
+    const action = searchParams.get("action");
+
+    // Action 1: Browse all Acts
+    if (action === "browse_acts") {
+      const acts = await getActs();
+      return NextResponse.json({ success: true, acts });
+    }
+
+    // Action 2: Browse all sections for a specific Act
+    if (action === "browse_sections") {
+      const actId = searchParams.get("act_id");
+      if (!actId) {
+        return NextResponse.json({ error: "Missing act_id parameter" }, { status: 400 });
+      }
+
+      const sections = await getSections(actId);
+      return NextResponse.json({ success: true, sections });
+    }
+
+    // Action 3: Fetch details for a specific section (including related sections)
+    if (action === "section_details") {
+      const sectionId = searchParams.get("section_id");
+      if (!sectionId) {
+        return NextResponse.json({ error: "Missing section_id parameter" }, { status: 400 });
+      }
+
+      let sectionData = await getSection(sectionId);
+      if (!sectionData) {
+        return NextResponse.json({ error: "Section not found" }, { status: 404 });
+      }
+
+      // Enrich on demand if not enriched!
+      if (!sectionData.isEnriched) {
+        sectionData = await enrichSectionOnDemand(sectionData);
+      }
+
+      // Fetch related sections from Qdrant
+      let relatedSections: any[] = [];
+      try {
+        const searchResponse = await fetch("http://127.0.0.1:8000/search-related", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            section_id: sectionId,
+            section_number: sectionData?.section_number || "0",
+            section_title: sectionData?.section_title || "",
+            act_title: sectionData?.act_title || "",
+            explanation: sectionData?.explanation || "",
+            section_text: sectionData?.original_text || "",
+            limit: 3
+          }),
+          signal: AbortSignal.timeout(60000)
+        });
+
+        if (searchResponse.ok) {
+          const searchResult = await searchResponse.json();
+          if (searchResult.success && searchResult.results) {
+            relatedSections = searchResult.results;
+          }
+        }
+      } catch (qdrantErr: any) {
+        console.error("Qdrant related sections search failed:", qdrantErr.message);
+      }
+
+      return NextResponse.json({
+        success: true,
+        section: sectionData,
+        relatedSections
+      });
+    }
+
+    // Action 4: Compare two sections side-by-side
+    if (action === "compare") {
+      const leftId = searchParams.get("leftId");
+      const rightId = searchParams.get("rightId");
+
+      if (!leftId || !rightId) {
+        return NextResponse.json({ error: "Missing leftId or rightId for comparison" }, { status: 400 });
+      }
+
+      let compareData = await getSectionsCompare(leftId, rightId);
+      if (!compareData) {
+        return NextResponse.json({ error: "One or both sections could not be found" }, { status: 404 });
+      }
+
+      // Enrich on demand if not enriched!
+      if (!compareData.leftSection.isEnriched) {
+        compareData.leftSection = await enrichSectionOnDemand(compareData.leftSection);
+      }
+      if (!compareData.rightSection.isEnriched) {
+        compareData.rightSection = await enrichSectionOnDemand(compareData.rightSection);
+      }
+
+      return NextResponse.json({
+        success: true,
+        leftSection: compareData.leftSection,
+        rightSection: compareData.rightSection
+      });
+    }
+
+    return NextResponse.json({ error: "Invalid action parameter" }, { status: 400 });
+  } catch (error: any) {
+    console.error("API GET Knowledge Hub error:", error);
+    return NextResponse.json({ error: error.message || "Failed to fetch details" }, { status: 500 });
+  }
+}
 
 export async function POST(req: NextRequest) {
   try {
     const { query } = await req.json();
 
-    if (!query) {
-      return NextResponse.json({ error: "Empty query provided" }, { status: 400 });
+    if (!query || !query.trim()) {
+      return NextResponse.json({ error: "Empty search query provided" }, { status: 400 });
     }
 
-    const systemPrompt = `
-      You are an expert legal scholar specializing in Indian statutory law (Acts, Rules, Amendments, e.g. IPC/BNS, CrPC, Contract Act, DPDP 2023).
-      Analyze the query: "${query}" and return a structured breakdown of the relevant legal provision in JSON format.
-      
-      The JSON response MUST match this structure EXACTLY:
-      {
-        "actName": "Name of the Act (e.g. Indian Contract Act, 1872)",
-        "sectionCode": "Section number or code (e.g. Section 27)",
-        "title": "Title of the provision (e.g. Agreement in restraint of trade, void)",
-        "simplifiedExplanation": "AI-powered, simple-language explanation of what this provision means.",
-        "keyProvisions": [
-          "Key element or condition 1",
-          "Key element or condition 2"
-        ],
-        "examples": [
-          "Example scenario demonstrating the law's application in day-to-day life."
-        ],
-        "realWorldUseCases": [
-          "Practical business or civil dispute application."
-        ]
-      }
-      
-      Return ONLY raw JSON. No markdown backticks.
-    `;
+    console.log(`Performing semantic search for: "${query}"`);
 
-    const model = genAI.getGenerativeModel({ model: "gemini-2.5-flash" });
-    const result = await model.generateContent({
-      contents: [{ role: "user", parts: [{ text: systemPrompt }] }],
-      generationConfig: { responseMimeType: "application/json" },
+    // Call Python FastAPI to search Qdrant
+    const searchResponse = await fetch("http://127.0.0.1:8000/search-semantic", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        query: query,
+        limit: 10
+      }),
+      signal: AbortSignal.timeout(60000)
     });
 
-    const parsedData = JSON.parse(result.response.text());
-    return NextResponse.json({ success: true, data: parsedData });
-  } catch (error: any) {
-    console.error("API Knowledge Hub error:", error);
-
-    if (process.env.GEMINI_API_KEY === "mock_gemini_api_key_to_be_replaced_by_user" || !process.env.GEMINI_API_KEY) {
-      // Return a simulated structured response
-      return NextResponse.json({
-        success: true,
-        isDemo: true,
-        data: {
-          actName: "Digital Personal Data Protection (DPDP) Act, 2023",
-          sectionCode: "Section 6",
-          title: "Consent Requirements",
-          simplifiedExplanation: "Organizations in India must obtain free, specific, informed, unconditional, and unambiguous consent from individuals before processing their personal data.",
-          keyProvisions: [
-            "Consent must be accompanied by a clear notice detailing what data is collected and why.",
-            "Individuals have the right to withdraw consent at any time.",
-            "Consent must be requested in English or any of the 22 languages specified in the Eighth Schedule of the Constitution."
-          ],
-          examples: [
-            "When you download a food delivery app, they cannot force you to consent to sharing your contact list for marketing just to order food. Consent must be separate and specific."
-          ],
-          realWorldUseCases: [
-            "A company updating its Privacy Policy must display a checkbox prompt requesting active consent from Indian users before collecting phone numbers for new marketing features."
-          ]
-        }
-      });
+    if (!searchResponse.ok) {
+      throw new Error(`FastAPI search returned status ${searchResponse.status}`);
     }
 
-    return NextResponse.json({ error: error.message || "Failed to query knowledge hub" }, { status: 500 });
+    const searchResult = await searchResponse.json();
+    if (!searchResult.success || !searchResult.results) {
+      throw new Error("FastAPI search call returned success=false");
+    }
+
+    const vectorMatches = searchResult.results; // [{section_id, score, ...}]
+    const enrichedResults = [];
+
+    // Retrieve full documents from local database or Firestore for matches
+    for (const match of vectorMatches) {
+      const sectionData = await getSection(match.section_id);
+      if (sectionData) {
+        enrichedResults.push({
+          ...sectionData,
+          score: match.score
+        });
+      }
+    }
+
+    return NextResponse.json({
+      success: true,
+      results: enrichedResults
+    });
+
+  } catch (error: any) {
+    console.error("API POST Knowledge Hub search error:", error);
+    return NextResponse.json({ error: error.message || "Failed to search knowledge hub" }, { status: 500 });
   }
 }
