@@ -106,6 +106,7 @@ export interface Act {
   act_id_original: string;
   enactment_date: string;
   description: string;
+  enrichedSectionCount?: number;
 }
 
 export interface LawSection {
@@ -141,6 +142,34 @@ export interface SyncProgress {
 // Database Functions (Acts)
 // -------------------------------------------------------------
 
+// Acts that are always shown at the top of the list, in order.
+const PINNED_ACT_IDS = [
+  "act_46_1950", // THE ARMY ACT, 1950
+  "act_13_1855", // THE FATAL ACCIDENTS ACT, 1855
+  "act_2_1882",  // THE INDIAN TRUSTS ACT, 1882
+];
+
+/** Sort acts so pinned ones come first (in declared order), then by enriched-section count desc, then alphabetically. */
+function applyActSort(acts: any[], enrichedCounts: Record<string, number>): any[] {
+  return [...acts].sort((a, b) => {
+    const pinA = PINNED_ACT_IDS.indexOf(a.act_id);
+    const pinB = PINNED_ACT_IDS.indexOf(b.act_id);
+
+    // Both pinned — preserve declared order
+    if (pinA !== -1 && pinB !== -1) return pinA - pinB;
+    // Only a is pinned — a goes first
+    if (pinA !== -1) return -1;
+    // Only b is pinned — b goes first
+    if (pinB !== -1) return 1;
+
+    // Neither pinned — sort by enriched count desc, then alphabetically
+    const countA = enrichedCounts[a.act_id] || 0;
+    const countB = enrichedCounts[b.act_id] || 0;
+    if (countA !== countB) return countB - countA;
+    return (a.title || "").localeCompare(b.title || "");
+  });
+}
+
 export async function getActs(): Promise<Act[]> {
   if (!isLocalDbActive()) {
     try {
@@ -164,16 +193,10 @@ export async function getActs(): Promise<Act[]> {
         console.error("Failed to query enriched sections for sorting acts in Firestore:", err);
       }
 
-      acts.sort((a: Act, b: Act) => {
-        const countA = enrichedCounts[a.act_id] || 0;
-        const countB = enrichedCounts[b.act_id] || 0;
+      const sorted = applyActSort(acts, enrichedCounts);
+      // Attach enriched count to each act
+      return sorted.map(a => ({ ...a, enrichedSectionCount: enrichedCounts[a.act_id] || 0 }));
 
-        if (countA !== countB) {
-          return countB - countA;
-        }
-        return (a.title || "").localeCompare(b.title || "");
-      });
-      return acts;
     } catch (firestoreErr) {
       console.warn("Firestore acts retrieval failed. Falling back to local JSON database:", firestoreErr);
     }
@@ -191,17 +214,9 @@ export async function getActs(): Promise<Act[]> {
     }
   }
 
-  const sorted = [...acts];
-  sorted.sort((a: any, b: any) => {
-    const countA = enrichedCounts[a.act_id] || 0;
-    const countB = enrichedCounts[b.act_id] || 0;
-
-    if (countA !== countB) {
-      return countB - countA; // Acts with more enriched sections first
-    }
-    return (a.title || "").localeCompare(b.title || "");
-  });
-  return sorted;
+  const sorted = applyActSort(acts, enrichedCounts);
+  // Attach enriched count to each act
+  return sorted.map((a: any) => ({ ...a, enrichedSectionCount: enrichedCounts[a.act_id] || 0 }));
 }
 
 // -------------------------------------------------------------

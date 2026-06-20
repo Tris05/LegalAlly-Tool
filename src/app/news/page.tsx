@@ -65,9 +65,12 @@ export default function LegalNews() {
   const handleManualSync = async () => {
     setSyncing(true);
     try {
-      const res = await fetch("/api/news/sync", { method: "POST" });
-      if (res.ok) {
-        await fetchNews();
+      // force=true bypasses the server cache and fetches fresh data
+      const query = new URLSearchParams({ category, timeRange, force: "true" });
+      const res = await fetch(`/api/news?${query.toString()}`);
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setNews(data.news);
       }
     } catch (err) {
       console.error("Error triggering manual sync:", err);

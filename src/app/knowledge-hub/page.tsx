@@ -28,6 +28,7 @@ interface Act {
   act_id_original: string;
   enactment_date: string;
   description: string;
+  enrichedSectionCount?: number;
 }
 
 interface LawSection {
@@ -65,6 +66,8 @@ export default function KnowledgeHub() {
   const [searchQuery, setSearchQuery] = useState("");
   const [searchLoading, setSearchLoading] = useState(false);
   const [searchResults, setSearchResults] = useState<LawSection[]>([]);
+  // Acts sidebar filter
+  const [actFilter, setActFilter] = useState("");
   
   // Compare States
   const [leftActId, setLeftActId] = useState("");
@@ -567,12 +570,30 @@ export default function KnowledgeHub() {
               Statutory Acts Registry
             </h3>
 
+            {/* Acts filter input */}
+            <div className="flex items-center bg-slate-50 border border-slate-200 focus-within:border-primary-accent rounded-lg px-2.5 py-1.5 transition-all mb-2">
+              <Search className="w-3.5 h-3.5 text-text-muted mr-1.5 shrink-0" />
+              <input
+                type="text"
+                value={actFilter}
+                onChange={(e) => setActFilter(e.target.value)}
+                placeholder="Filter acts..."
+                className="bg-transparent text-xs w-full outline-none text-foreground placeholder:text-text-muted"
+              />
+              {actFilter && (
+                <button onClick={() => setActFilter("")} className="ml-1 text-text-muted hover:text-foreground text-[10px] cursor-pointer">✕</button>
+              )}
+            </div>
+
             {actsLoading && acts.length === 0 ? (
               <div className="py-6 text-center text-xs text-text-muted animate-pulse">Loading Acts...</div>
             ) : (
               <div className="space-y-2">
-                {acts.map((act) => {
+                {acts
+                  .filter(act => !actFilter.trim() || act.title.toLowerCase().includes(actFilter.toLowerCase()))
+                  .map((act) => {
                   const isSelected = selectedActId === act.act_id;
+                  const enrichCount = act.enrichedSectionCount || 0;
                   return (
                     <div key={act.act_id} className="border border-slate-100 rounded-lg overflow-hidden transition-all">
                       <button
@@ -582,7 +603,17 @@ export default function KnowledgeHub() {
                         }`}
                       >
                         <span className="leading-snug truncate pr-2" title={act.title}>{act.title}</span>
-                        {isSelected ? <ChevronDown className="w-4 h-4 shrink-0" /> : <ChevronRight className="w-4 h-4 shrink-0" />}
+                        <span className="flex items-center gap-1.5 shrink-0">
+                          {enrichCount > 0 && (
+                            <span
+                              title={`${enrichCount} enriched section${enrichCount === 1 ? '' : 's'}`}
+                              className="text-[9px] font-bold bg-emerald-100 text-emerald-700 px-1.5 py-0.5 rounded-full leading-none"
+                            >
+                              {enrichCount} ✦
+                            </span>
+                          )}
+                          {isSelected ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
+                        </span>
                       </button>
 
                       {isSelected && (
@@ -616,6 +647,9 @@ export default function KnowledgeHub() {
                     </div>
                   );
                 })}
+                {actFilter && acts.filter(act => act.title.toLowerCase().includes(actFilter.toLowerCase())).length === 0 && (
+                  <div className="py-4 text-center text-xs text-text-muted italic">No acts match &ldquo;{actFilter}&rdquo;</div>
+                )}
               </div>
             )}
           </div>
@@ -829,9 +863,14 @@ export default function KnowledgeHub() {
           ) : (
             <div className="space-y-4">
               {searchResults.map((result) => (
-                <div
+                <button
                   key={result.section_id}
-                  className="bg-white border border-border-color hover:border-indigo-300 rounded-xl p-5 shadow-sm transition-all flex flex-col md:flex-row md:items-start md:justify-between gap-4"
+                  onClick={() => {
+                    setViewMode("browse");
+                    selectAct(result.act_id);
+                    selectSection(result.section_id);
+                  }}
+                  className="w-full text-left bg-white border border-border-color hover:border-indigo-300 hover:shadow-md rounded-xl p-5 shadow-sm transition-all flex flex-col md:flex-row md:items-start md:justify-between gap-4 cursor-pointer group"
                 >
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-2">
@@ -842,7 +881,7 @@ export default function KnowledgeHub() {
                         Section {result.section_number}
                       </span>
                     </div>
-                    <h3 className="text-base font-semibold text-slate-800">
+                    <h3 className="text-base font-semibold text-slate-800 group-hover:text-indigo-700 transition-colors">
                       {result.section_title}
                     </h3>
                     <p className="text-xs text-slate-600 leading-relaxed line-clamp-3 font-light">
@@ -853,18 +892,11 @@ export default function KnowledgeHub() {
                     <span className="text-xs bg-indigo-100 text-indigo-800 px-3 py-1 rounded-full font-bold">
                       Match Score: {result.score ? result.score.toFixed(2) : "0.00"}
                     </span>
-                    <button
-                      onClick={() => {
-                        setViewMode("browse");
-                        selectAct(result.act_id);
-                        selectSection(result.section_id);
-                      }}
-                      className="px-4 py-1.5 bg-primary-accent hover:bg-primary-hover text-white text-xs font-semibold rounded-lg transition-all cursor-pointer"
-                    >
-                      Read Section
-                    </button>
+                    <span className="px-4 py-1.5 bg-primary-accent group-hover:bg-primary-hover text-white text-xs font-semibold rounded-lg transition-all flex items-center gap-1">
+                      Read Section <ChevronRight className="w-3 h-3" />
+                    </span>
                   </div>
-                </div>
+                </button>
               ))}
             </div>
           )}
