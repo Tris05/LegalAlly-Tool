@@ -108,6 +108,6 @@ All local JSON database fallback files are located under `/data`:
 - `Case QnA.json` - Q&A pairs for Case Law vector search.
 - `all_acts.json` - Fallback database of all Indian Acts.
 - `all_sections.json` - Fallback database of all Act Sections.
-- `judgments.json` - Fallback judgments list.
+- `judgments.json` - Fallback judgments list. ( Not pushed to repo due to memory size limits)
 - `sections_enrichment.json` - Local AI enrichments file.
 - `laws_sync_status.json` - Local status log for sync services.
